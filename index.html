@@ -308,6 +308,43 @@
       box-shadow: 0 0 0 3px rgba(203, 164, 103, 0.18);
     }
 
+    .concierge-rail {
+      background: linear-gradient(168deg, rgba(28, 18, 14, 0.96) 0%, rgba(44, 29, 22, 0.95) 52%, rgba(24, 15, 11, 0.98) 100%);
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .concierge-rail {
+        padding-bottom: 0.75rem;
+      }
+
+      .concierge-rail::after {
+        content: "";
+        position: absolute;
+        inset: 6px 0 6px 6px;
+        border: 1px solid rgba(203, 164, 103, 0.25);
+        border-right: 0;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+        pointer-events: none;
+        z-index: 1;
+      }
+    }
+
+    .concierge-item {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .concierge-item:hover {
+        transform: translateX(-3px);
+        box-shadow: 0 12px 24px -12px rgba(203, 164, 103, 0.45);
+      }
+    }
+
     @keyframes treatSlideRight {
       0% {
         transform: translate3d(-50%, 0, 0);
@@ -1043,13 +1080,13 @@
             <div class="absolute inset-0 -z-0 bg-[radial-gradient(circle_at_center,rgba(203,164,103,0.16),transparent_68%)] pointer-events-none"></div>
             <div class="atelier-frame relative z-10 p-3.5 border border-gold/45 rounded-t-[220px] rounded-b-2xl bg-espresso/45 shadow-[0_28px_60px_-24px_rgba(0,0,0,0.6)]">
               <div class="aspect-[4/4.6] rounded-t-[208px] rounded-b-xl overflow-hidden bg-espresso ring-1 ring-gold/25">
-                <img src="assets/doctor/doctor-female-placeholder.jpg"
-                  alt="Placeholder female dermatologist portrait for Dr. Apurva Aditi" loading="eager"
+                <img src="assets/doctor/dr-apurva-aditi.jpg"
+                  alt="Dr. Apurva Aditi — Founder & Chief Dermatologist at Skinic MD" loading="eager"
                   class="w-full h-full object-cover object-top" />
               </div>
             </div>
-            <p class="text-xs tracking-[0.08em] text-ivory/60 text-center mt-3">
-              Illustrative doctor portrait
+            <p class="text-xs tracking-[0.12em] uppercase text-gold-light/85 text-center mt-3 font-semibold">
+              Dr. Apurva Aditi · Skinic MD
             </p>
           </div>
 
@@ -1057,7 +1094,7 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex items-center gap-3">
               <span class="w-8 h-[1px] bg-gold"></span>
-              <span class="text-[13px] font-bold uppercase tracking-[0.2em] text-gold-light">Meet Your
+              <span class="text-[13px] font-bold uppercase tracking-[0.2em] text-gold-light">Our Doctor · Meet Your
                 Dermatologist</span>
             </div>
 
@@ -1075,9 +1112,14 @@
               </a>
             </p>
 
-            <p class="text-base sm:text-[17px] text-ivory/90 leading-[1.75] font-normal max-w-2xl">
-              M.D. dermatologist with 6+ years of experience (LHMC, N.K.P. Salve Institute, Kaya Clinic Green Park) and founder of Skinic MD.
-            </p>
+            <div class="space-y-3 max-w-2xl">
+              <p class="text-base sm:text-[17px] text-ivory/95 leading-[1.75] font-normal">
+                A clinically sound and passionate Dermatologist, Dr. Apurva takes an integrated &amp; personalised approach in diagnosing, treating, and maintaining healthy <strong class="text-gold-light font-semibold">Skin, Hair &amp; Nails</strong>.
+              </p>
+              <p class="text-sm sm:text-[15px] text-ivory/80 leading-[1.75]">
+                After her M.D. in Dermatology and MBBS (LHMC), she expanded her expertise in Lasers &amp; device-assisted treatments (including HIFU), Dermatosurgery, Cosmetology &amp; Aesthetics across Mumbai and New Delhi — guided by empathetic listening and the belief that one is never too young or too old to visit a Dermatologist.
+              </p>
+            </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 py-5 sm:py-6 border-y border-ivory/15 mobile-slider-md mobile-slider-compact">
               <div>
@@ -1098,11 +1140,18 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-6 pt-1">
-              <div>
-                <p class="font-editorial-italic text-3xl sm:text-4xl text-gold-light tracking-wide">Dr. Apurva Aditi</p>
-                <div class="atelier-rule w-36 mt-1.5"></div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.26em] text-ivory/65 mt-1.5">Founder &amp; Chief Dermatologist</p>
+            <div class="flex flex-wrap items-center justify-between gap-5 pt-1">
+              <div class="flex flex-wrap items-center gap-4">
+                <div>
+                  <p class="font-editorial-italic text-3xl sm:text-4xl text-gold-light tracking-wide">Dr. Apurva Aditi</p>
+                  <div class="atelier-rule w-36 mt-1.5"></div>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.26em] text-ivory/65 mt-1.5">Founder &amp; Chief Dermatologist</p>
+                </div>
+                <div class="inline-flex items-center bg-ivory rounded-2xl px-3 py-1.5 border border-gold/55 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.5)]">
+                  <img src="assets/doctor/women-owned-doctor.png"
+                    alt="Women Owned Small Business — Designed By A Woman Doctor" loading="lazy"
+                    class="h-11 sm:h-12 w-auto object-contain" />
+                </div>
               </div>
               <a href="#booking"
                 class="btn-royal-gold inline-flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full">
@@ -1220,12 +1269,63 @@
     <!-- ===================================================================== -->
     <section id="philosophy" class="relative bg-ivory py-10 sm:py-14 lg:py-20 overflow-hidden">
       <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <!-- Aligned Editorial Header Split -->
-        <div class="mb-10 max-w-3xl">
-          <p class="text-[13px] font-bold uppercase tracking-[0.2em] text-cocoa mb-2">Our Approach</p>
-          <h2 class="font-serif text-[30px] sm:text-5xl lg:text-[52px] font-medium text-espresso leading-[1.12]">
-            Medical Care, <span class="font-editorial-italic text-cocoa">Personally Considered.</span>
-          </h2>
+        <!-- Aligned About Skinic MD Editorial Split + Virtual Consultation Showcase -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 sm:mb-12">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="text-[13px] font-bold uppercase tracking-[0.2em] text-cocoa mb-2">About Skinic MD</p>
+              <h2 class="font-serif text-[30px] sm:text-5xl lg:text-[52px] font-medium text-espresso leading-[1.12]">
+                Healthy Skin <span class="font-editorial-italic text-cocoa">Now Begins.</span>
+              </h2>
+            </div>
+
+            <p class="text-base sm:text-[17px] text-espresso-soft leading-[1.75] max-w-2xl">
+              Skinic MD makes world-class clinical and virtual dermatology accessible at your own <strong class="text-espresso font-semibold">Pace, Place &amp; Time</strong>. Every skin is uniquely beautiful — our motto is to enhance and preserve this uniqueness for healthy <strong class="text-espresso font-semibold">Skin, Hair &amp; Nails</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="royal-card-elev bg-gradient-to-b from-sand/85 to-ivory rounded-2xl p-5 border border-gold/30">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cocoa mb-1.5">01 · Patient-Centric</p>
+                <p class="text-sm text-espresso-soft leading-relaxed">
+                  Listening carefully and aligning every treatment with your skincare goals so you become the best version of yourself.
+                </p>
+              </div>
+              <div class="royal-card-elev bg-gradient-to-b from-sand/85 to-ivory rounded-2xl p-5 border border-gold/30">
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cocoa mb-1.5">02 · Innovative Care</p>
+                <p class="text-sm text-espresso-soft leading-relaxed">
+                  Delivering the latest research-based care, device-assisted treatments, and personalised skincare — simplified.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-cocoa">Skincare Simplified · Personalised for You</span>
+              <a href="#booking" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-espresso hover:text-cocoa underline underline-offset-4 transition-colors">
+                <span>Book Teleconsultation</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="atelier-frame max-w-[330px] mx-auto lg:ml-auto bg-gradient-to-b from-sand to-ivory p-3.5 rounded-2xl border border-gold/45 shadow-[0_24px_50px_-24px_rgba(30,20,15,0.3)]">
+              <div class="rounded-xl overflow-hidden bg-ivory ring-1 ring-espresso/10">
+                <img src="assets/home/skinic-teleconsult.jpg"
+                  alt="Skinic MD — Consult us online at your pace, place and time" loading="lazy"
+                  class="w-full h-auto object-cover" />
+              </div>
+              <div class="pt-3.5 px-1 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa">Virtual &amp; In-Clinic Care</p>
+                  <p class="font-serif text-lg font-semibold text-espresso leading-tight">Your Pace, Place &amp; Time</p>
+                </div>
+                <a href="#booking"
+                  class="px-3.5 py-1.5 rounded-full bg-espresso text-ivory text-[10px] font-bold uppercase tracking-[0.14em] hover:bg-cocoa transition-colors shrink-0">
+                  Consult →
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- 4-Column Clinic Advantage Strip -->
@@ -1254,11 +1354,11 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pb-5 sm:pb-7 border-b border-ivory/15 mobile-tabs-rail">
             <button type="button" data-pillar="clinical"
               class="pillar-tab px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.14em] bg-ivory text-espresso transition-all text-center whitespace-nowrap">
-              01 · Clinical Dermatology
+              01 · Clinical &amp; Virtual Care
             </button>
             <button type="button" data-pillar="hair"
               class="pillar-tab px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all text-center whitespace-nowrap">
-              02 · Hair &amp; Scalp Care
+              02 · Hair, Scalp &amp; Nails
             </button>
             <button type="button" data-pillar="aesthetic"
               class="pillar-tab px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all text-center whitespace-nowrap">
@@ -1269,17 +1369,16 @@
           <div id="pillar-content" class="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch mobile-slider-md">
             <div class="bg-ivory text-espresso rounded-2xl p-5 sm:p-9 flex flex-col justify-between">
               <div>
-                <p id="pillar-left-tag" class="text-xs font-bold uppercase tracking-[0.18em] text-cocoa mb-2">Root-Cause
-                  Medical Science</p>
+                <p id="pillar-left-tag" class="text-xs font-bold uppercase tracking-[0.18em] text-cocoa mb-2">Patient-Centric Motto</p>
                 <h3 id="pillar-left-title" class="font-serif text-xl sm:text-3xl font-semibold text-espresso mb-2 sm:mb-3">
-                  Thorough Clinical Evaluation</h3>
+                  Listening &amp; Root-Cause Care</h3>
                 <p id="pillar-left-desc" class="text-[15px] sm:text-base text-espresso-soft leading-[1.7] font-normal">
-                  Root-cause assessment for acne, pigmentation, and sensitivity.
+                  Understanding each patient’s needs and aligning your plan for healthy Skin, Hair &amp; Nails.
                 </p>
               </div>
               <div
                 class="mt-6 pt-4 border-t border-espresso/10 flex items-center justify-between text-xs font-bold tracking-[0.14em] uppercase text-cocoa">
-                <span id="pillar-left-foot">Evidence-Led</span>
+                <span id="pillar-left-foot">Patient-Centric</span>
                 <span class="text-espresso">01</span>
               </div>
             </div>
@@ -1287,11 +1386,11 @@
             <div class="bg-ivory/95 text-espresso rounded-2xl p-5 sm:p-9 flex flex-col justify-between">
               <div>
                 <p id="pillar-right-tag" class="text-xs font-bold uppercase tracking-[0.18em] text-cocoa mb-2">
-                  Care Plan</p>
+                  Skincare Simplified</p>
                 <h3 id="pillar-right-title" class="font-serif text-xl sm:text-3xl font-semibold text-espresso mb-2 sm:mb-3">
-                  Tailored to Your Routine</h3>
+                  Personalised to Your Uniqueness</h3>
                 <p id="pillar-right-desc" class="text-[15px] sm:text-base text-espresso-soft leading-[1.7] font-normal">
-                  Medical skincare, peels, and lasers with clear aftercare.
+                  Every skin is unique, and so should your skincare be — tailored routines, peels, and teleconsultations.
                 </p>
               </div>
               <div
@@ -2381,62 +2480,117 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING SOCIAL & WHATSAPP WIDGET (BOTTOM DOCK ON MOBILE, RIGHT SIDEBAR ON DESKTOP) -->
+  <!-- ALWAYS-VISIBLE ROYAL CONCIERGE SPINE (FLUSH RIGHT ON DESKTOP, BOTTOM BAR ON MOBILE) -->
   <!-- ===================================================================== -->
   <aside id="social-sidebar" aria-label="Quick contact and social handles"
-    class="fixed bottom-3.5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:left-auto sm:right-5 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 z-40 flex flex-row sm:flex-col items-center gap-2 px-3 py-1.5 sm:p-2 max-w-[calc(100vw-1.5rem)] rounded-full bg-espresso-deep/90 sm:bg-espresso-deep/85 backdrop-blur-md border border-gold/45 sm:border-gold/40 shadow-[0_18px_40px_-14px_rgba(15,10,7,0.75)] text-ivory">
-    <a href="https://wa.me/919821614611?text=Hello%20Dr.%20Apurva%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Skinic."
-      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-      class="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#25D366]/15 text-[#4ADE80] border border-[#25D366]/45 hover:bg-[#25D366] hover:text-espresso-deep transition-all">
-      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12.04 2a9.92 9.92 0 0 0-8.46 15.1L2 22l5.03-1.52A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.66-.62-2.92-1.26-4.82-4.2-4.97-4.4-.14-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.43c.27-.3.58-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.13.07.73-.17 1.4Z" />
-      </svg>
-      <span
-        class="hidden md:block pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-full bg-espresso-deep/95 text-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">WhatsApp</span>
-    </a>
+    class="concierge-rail fixed bottom-0 left-0 right-0 sm:left-auto sm:bottom-auto sm:right-0 sm:top-1/2 sm:-translate-y-1/2 z-40 sm:w-[78px] backdrop-blur-md border-t sm:border-y sm:border-l sm:border-r-0 border-gold/60 rounded-none sm:rounded-tl-[26px] sm:rounded-bl-[26px] sm:rounded-r-none shadow-[0_-14px_38px_-12px_rgba(15,10,7,0.88)] sm:shadow-[-16px_12px_40px_-12px_rgba(15,10,7,0.88)] text-ivory px-1.5 pt-1.5 sm:px-2.5 sm:pt-3">
+    <!-- Top Architectural Emblem (Desktop/Tablet) -->
+    <div class="relative z-10 hidden sm:flex flex-col items-center gap-1 pb-2 mb-2" aria-hidden="true">
+      <div class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] shadow-[0_0_8px_#4ADE80]"></span>
+        <span class="text-[11px] leading-none text-gold-light">✦</span>
+      </div>
+      <span class="text-[7.5px] font-bold uppercase tracking-[0.22em] text-gold-light/95">Concierge</span>
+      <div class="atelier-rule w-9 mt-1"></div>
+    </div>
 
-    <a href="https://www.instagram.com/skinic_md/" target="_blank" rel="noopener noreferrer"
-      aria-label="Follow @skinic_md on Instagram"
-      class="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-ivory/10 text-gold-light border border-gold/25 hover:bg-gold hover:text-espresso-deep hover:border-gold transition-all">
-      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-      </svg>
-      <span
-        class="hidden md:block pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-full bg-espresso-deep/95 text-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">@skinic_md</span>
-    </a>
+    <div class="relative z-10 grid grid-cols-5 sm:flex sm:flex-col sm:items-center sm:gap-1.5 divide-x divide-gold/15 sm:divide-x-0">
+      <a href="https://wa.me/919821614611?text=Hello%20Dr.%20Apurva%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20at%20Skinic."
+        target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+        class="concierge-item group relative flex flex-col items-center justify-center gap-1 py-1 sm:w-full sm:py-1.5 rounded-lg sm:rounded-xl sm:bg-gradient-to-b sm:from-[#25D366]/20 sm:to-[#128C7E]/15 sm:border sm:border-[#25D366]/55 sm:hover:bg-[#25D366] sm:hover:border-[#25D366] transition-all">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#25D366]/20 ring-1 ring-[#25D366]/55 text-[#4ADE80] group-hover:bg-[#25D366] sm:group-hover:bg-espresso-deep/15 group-hover:text-espresso-deep group-hover:ring-espresso-deep/25 flex items-center justify-center shrink-0 transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2a9.92 9.92 0 0 0-8.46 15.1L2 22l5.03-1.52A9.93 9.93 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.66-.62-2.92-1.26-4.82-4.2-4.97-4.4-.14-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.43c.27-.3.58-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.07.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.49.22.56.34.07.13.07.73-.17 1.4Z" />
+          </svg>
+        </span>
+        <span class="text-[9px] font-bold uppercase tracking-[0.06em] leading-none text-[#86EFAC] sm:group-hover:text-espresso-deep transition-colors">WhatsApp</span>
+        <div
+          class="hidden md:flex items-center gap-3 pointer-events-none absolute right-full mr-3 px-3.5 py-2 rounded-xl bg-ivory text-espresso border border-gold/65 shadow-[0_18px_38px_-12px_rgba(15,10,7,0.45)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all whitespace-nowrap">
+          <div class="text-left leading-tight">
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-cocoa">WhatsApp Clinic</p>
+            <p class="font-serif text-sm font-semibold text-espresso">Instant Enquiry</p>
+          </div>
+          <span class="text-xs text-cocoa font-bold">→</span>
+        </div>
+      </a>
 
-    <a href="https://www.linkedin.com/in/dr-apurva-aditi" target="_blank" rel="noopener noreferrer"
-      aria-label="Dr. Apurva Aditi on LinkedIn"
-      class="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-ivory/10 text-gold-light border border-gold/25 hover:bg-gold hover:text-espresso-deep hover:border-gold transition-all">
-      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h3.96v12H3V9Zm6.72 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-3.96v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21H9.72V9Z" />
-      </svg>
-      <span
-        class="hidden md:block pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-full bg-espresso-deep/95 text-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">LinkedIn</span>
-    </a>
+      <a href="tel:+919821614611" aria-label="Call +91 98216 14611"
+        class="concierge-item group relative flex flex-col items-center justify-center gap-1 py-1 sm:w-full sm:py-1.5 rounded-lg sm:rounded-xl sm:bg-ivory/[0.05] sm:border sm:border-gold/25 sm:hover:bg-gold sm:hover:border-gold transition-all">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-ivory/[0.06] ring-1 ring-gold/30 text-ivory group-hover:bg-gold sm:group-hover:bg-espresso-deep group-hover:text-espresso-deep sm:group-hover:text-gold-light group-hover:ring-gold sm:group-hover:ring-espresso-deep flex items-center justify-center shrink-0 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+        </span>
+        <span class="text-[9px] font-bold uppercase tracking-[0.06em] leading-none text-ivory/90 sm:group-hover:text-espresso-deep transition-colors">Call</span>
+        <div
+          class="hidden md:flex items-center gap-3 pointer-events-none absolute right-full mr-3 px-3.5 py-2 rounded-xl bg-ivory text-espresso border border-gold/65 shadow-[0_18px_38px_-12px_rgba(15,10,7,0.45)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all whitespace-nowrap">
+          <div class="text-left leading-tight">
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-cocoa">Direct Desk</p>
+            <p class="font-serif text-sm font-semibold text-espresso">+91 98216 14611</p>
+          </div>
+          <span class="text-xs text-cocoa font-bold">→</span>
+        </div>
+      </a>
 
-    <span class="w-[1px] h-4 mx-0.5 sm:w-4 sm:h-[1px] sm:mx-0 sm:my-0.5 bg-gold/30" aria-hidden="true"></span>
+      <a href="https://www.instagram.com/skinic_md/" target="_blank" rel="noopener noreferrer"
+        aria-label="Follow @skinic_md on Instagram"
+        class="concierge-item group relative flex flex-col items-center justify-center gap-1 py-1 sm:w-full sm:py-1.5 rounded-lg sm:rounded-xl sm:bg-ivory/[0.05] sm:border sm:border-gold/25 sm:hover:bg-gold sm:hover:border-gold transition-all">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-ivory/[0.06] ring-1 ring-gold/30 text-gold-light group-hover:bg-gold sm:group-hover:bg-espresso-deep group-hover:text-espresso-deep sm:group-hover:text-gold-light group-hover:ring-gold sm:group-hover:ring-espresso-deep flex items-center justify-center shrink-0 transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="text-[9px] font-bold uppercase tracking-[0.06em] leading-none text-gold-light/90 sm:group-hover:text-espresso-deep transition-colors">Insta</span>
+        <div
+          class="hidden md:flex items-center gap-3 pointer-events-none absolute right-full mr-3 px-3.5 py-2 rounded-xl bg-ivory text-espresso border border-gold/65 shadow-[0_18px_38px_-12px_rgba(15,10,7,0.45)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all whitespace-nowrap">
+          <div class="text-left leading-tight">
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-cocoa">Instagram</p>
+            <p class="font-serif text-sm font-semibold text-espresso">@skinic_md</p>
+          </div>
+          <span class="text-xs text-cocoa font-bold">→</span>
+        </div>
+      </a>
 
-    <a href="tel:+919821614611" aria-label="Call +91 98216 14611"
-      class="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-ivory/10 text-ivory border border-gold/25 hover:bg-gold hover:text-espresso-deep hover:border-gold transition-all">
-      <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-      </svg>
-      <span
-        class="hidden md:block pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-full bg-espresso-deep/95 text-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">Call Clinic</span>
-    </a>
+      <a href="https://www.linkedin.com/in/dr-apurva-aditi" target="_blank" rel="noopener noreferrer"
+        aria-label="Dr. Apurva Aditi on LinkedIn"
+        class="concierge-item group relative flex flex-col items-center justify-center gap-1 py-1 sm:w-full sm:py-1.5 rounded-lg sm:rounded-xl sm:bg-ivory/[0.05] sm:border sm:border-gold/25 sm:hover:bg-gold sm:hover:border-gold transition-all">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-ivory/[0.06] ring-1 ring-gold/30 text-gold-light group-hover:bg-gold sm:group-hover:bg-espresso-deep group-hover:text-espresso-deep sm:group-hover:text-gold-light group-hover:ring-gold sm:group-hover:ring-espresso-deep flex items-center justify-center shrink-0 transition-all">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h3.96v12H3V9Zm6.72 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-3.96v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21H9.72V9Z" />
+          </svg>
+        </span>
+        <span class="text-[9px] font-bold uppercase tracking-[0.06em] leading-none text-gold-light/90 sm:group-hover:text-espresso-deep transition-colors">LinkedIn</span>
+        <div
+          class="hidden md:flex items-center gap-3 pointer-events-none absolute right-full mr-3 px-3.5 py-2 rounded-xl bg-ivory text-espresso border border-gold/65 shadow-[0_18px_38px_-12px_rgba(15,10,7,0.45)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all whitespace-nowrap">
+          <div class="text-left leading-tight">
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-cocoa">LinkedIn</p>
+            <p class="font-serif text-sm font-semibold text-espresso">Dr. Apurva Aditi</p>
+          </div>
+          <span class="text-xs text-cocoa font-bold">→</span>
+        </div>
+      </a>
 
-    <a href="mailto:apurva.mini@gmail.com" aria-label="Email Skinic"
-      class="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-ivory/10 text-ivory border border-gold/25 hover:bg-gold hover:text-espresso-deep hover:border-gold transition-all">
-      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.5 8.5-6.5" />
-      </svg>
-      <span
-        class="hidden md:block pointer-events-none absolute right-full mr-3 px-3 py-1.5 rounded-full bg-espresso-deep/95 text-ivory border border-gold/35 text-[11px] font-bold uppercase tracking-[0.14em] whitespace-nowrap opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">Email</span>
-    </a>
+      <a href="mailto:apurva.mini@gmail.com" aria-label="Email Skinic"
+        class="concierge-item group relative flex flex-col items-center justify-center gap-1 py-1 sm:w-full sm:py-1.5 rounded-lg sm:rounded-xl sm:bg-ivory/[0.05] sm:border sm:border-gold/25 sm:hover:bg-gold sm:hover:border-gold transition-all">
+        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-ivory/[0.06] ring-1 ring-gold/30 text-ivory group-hover:bg-gold sm:group-hover:bg-espresso-deep group-hover:text-espresso-deep sm:group-hover:text-gold-light group-hover:ring-gold sm:group-hover:ring-espresso-deep flex items-center justify-center shrink-0 transition-all">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+          </svg>
+        </span>
+        <span class="text-[9px] font-bold uppercase tracking-[0.06em] leading-none text-ivory/90 sm:group-hover:text-espresso-deep transition-colors">Email</span>
+        <div
+          class="hidden md:flex items-center gap-3 pointer-events-none absolute right-full mr-3 px-3.5 py-2 rounded-xl bg-ivory text-espresso border border-gold/65 shadow-[0_18px_38px_-12px_rgba(15,10,7,0.45)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all whitespace-nowrap">
+          <div class="text-left leading-tight">
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-cocoa">Clinic Mail</p>
+            <p class="font-serif text-sm font-semibold text-espresso">apurva.mini@gmail.com</p>
+          </div>
+          <span class="text-xs text-cocoa font-bold">→</span>
+        </div>
+      </a>
+    </div>
   </aside>
 
   <!-- ===================================================================== -->
@@ -2721,13 +2875,13 @@
       // 3. Philosophy Pillars Switcher
       const pillarData = {
         clinical: {
-          lTag: 'Medical Science',
-          lTitle: 'Thorough Clinical Evaluation',
-          lDesc: 'Root-cause assessment for acne, pigmentation, and sensitivity.',
-          lFoot: 'Evidence-Led',
-          rTag: 'Care Plan',
-          rTitle: 'Tailored to Your Routine',
-          rDesc: 'Medical skincare, peels, and lasers with clear aftercare.',
+          lTag: 'Patient-Centric Motto',
+          lTitle: 'Listening & Root-Cause Care',
+          lDesc: 'Understanding each patient’s needs and aligning your plan for healthy Skin, Hair & Nails.',
+          lFoot: 'Patient-Centric',
+          rTag: 'Skincare Simplified',
+          rTitle: 'Personalised to Your Uniqueness',
+          rDesc: 'Every skin is unique, and so should your skincare be — tailored routines, peels, and teleconsultations.',
           rFoot: '19 Treatments & Services',
         },
         hair: {
