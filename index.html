@@ -546,11 +546,17 @@
         max-width: 225px;
       }
 
-      #services .mobile-slider-lg > a {
-        height: 240px !important;
+      #services .mobile-slider-lg .condition-card {
+        flex: 0 0 74vw !important;
+        max-width: 310px;
+        scroll-snap-align: start;
       }
 
-      .reveal-ready .mobile-slider-lg > .reveal-item {
+      #services .mobile-slider-lg .condition-media {
+        aspect-ratio: 4 / 3 !important;
+      }
+
+      .reveal-ready .mobile-slider-lg .reveal-item {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -575,8 +581,9 @@
         max-width: 250px;
       }
 
-      #services .mobile-slider-lg > a {
-        height: 270px !important;
+      #services .mobile-slider-lg .condition-card {
+        flex: 0 0 42vw !important;
+        max-width: 320px;
       }
     }
 
@@ -878,7 +885,7 @@
               <li><a href="#booking" data-prefill="Hair fall & hair loss" class="mega-link prefill-trigger block px-2.5 -mx-2.5 py-1.5 rounded-lg hover:bg-sand hover:text-cocoa transition-colors">Dandruff &amp; Scalp Care</a></li>
               <li><a href="#booking" data-prefill="Hair fall & hair loss" class="mega-link prefill-trigger block px-2.5 -mx-2.5 py-1.5 rounded-lg hover:bg-sand hover:text-cocoa transition-colors">Mesotherapy &amp; Exosomes</a></li>
               <li class="pt-3 mt-2 border-t border-espresso/15 space-y-1">
-                <a href="#services" class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">Explore Featured Mosaic →</a>
+                <a href="#services" class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">Conditions We Treat →</a>
                 <a href="#treatments" class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">Signature Treatments →</a>
                 <a href="#care-directory" class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">All 19 Services Directory →</a>
               </li>
@@ -1405,119 +1412,156 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. FEATURED CARE MOSAIC (All 7 Featured Local Assets)                 -->
+    <!-- 6. EDITORIAL STAGGERED CONDITIONS MASONRY (WE INSPIRE YOU THEME)      -->
     <!-- ===================================================================== -->
-    <section id="services" class="py-10 sm:py-14 lg:py-20 bg-sand border-t border-espresso/10">
+    <section id="services" class="relative py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-ivory via-[#FAF6F0] to-sand/45 border-t border-espresso/10 overflow-hidden">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <div class="mb-10 max-w-2xl">
-          <p class="text-[13px] font-bold uppercase tracking-[0.2em] text-cocoa mb-2">Skin · Hair · Aesthetics</p>
-          <h2 class="font-serif text-[30px] sm:text-5xl font-medium text-espresso leading-[1.12]">
-            Explore <span class="font-editorial-italic text-cocoa">Care Areas</span>
-          </h2>
+        <!-- Layered Editorial Watermark Heading -->
+        <div class="relative mb-10 sm:mb-14">
+          <p aria-hidden="true"
+            class="font-serif uppercase tracking-[0.06em] text-[11.5vw] sm:text-[74px] lg:text-[116px] leading-none text-espresso/[0.065] select-none pointer-events-none whitespace-nowrap">
+            WE INSPIRE YOU
+          </p>
+          <div class="relative z-10 -mt-5 sm:-mt-10 lg:-mt-16 max-w-2xl">
+            <h2 class="font-serif text-[30px] sm:text-5xl lg:text-[54px] font-medium text-espresso leading-[1.1]">
+              Just A Few of the Conditions <span class="font-editorial-italic text-cocoa">We Treat&hellip;</span>
+            </h2>
+            <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed mt-3 max-w-xl">
+              Dr. Apurva Aditi creates natural enhancements and evidence-led protocols across clinical dermatology, restorative hair &amp; scalp care, and non-invasive laser aesthetics.
+            </p>
+          </div>
         </div>
 
-        <!-- 2-Wide / 3-Narrow / 2-Wide Balanced Mosaic Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 mobile-slider-lg mobile-slider-bleed">
-          <!-- Row 1: 2 Wide -->
-          <a href="#booking" data-prefill="Skin sagging treatments"
-            class="prefill-trigger group relative lg:col-span-3 h-72 sm:h-80 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-1.webp" alt="Skin firming and laxity care" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Skinic by Dr. Apurva</p>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Skin Firming &amp; Laxity</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-3 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+        <!-- Asymmetric 3-Column Editorial Masonry (Desktop) · Smooth Snap Slider (Mobile) -->
+        <div class="mobile-slider-lg mobile-slider-bleed lg:grid lg:grid-cols-3 lg:gap-9 lg:items-start">
+          <!-- Column 1: Short Landscape · Tall Portrait · Short Landscape -->
+          <div class="contents lg:flex lg:flex-col lg:gap-11">
+            <a href="#booking" data-prefill="Skin sagging treatments"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/featured-4.webp" alt="Aging skin rejuvenation" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Aging Skin</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Collagen support and gentle rejuvenation so you feel luminous in your skin at every stage.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
 
-          <a href="#booking" data-prefill="Scars & open pores"
-            class="prefill-trigger group relative lg:col-span-3 h-72 sm:h-80 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-2.webp" alt="Scars and skin texture care" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Skinic by Dr. Apurva</p>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Scars &amp; Skin Texture</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-3 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+            <a href="#booking" data-prefill="Acne treatment"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/stock-acne-refinement.jpg" alt="Acne and rosacea dermatology care" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Acne &amp; Clarity</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Targeted medical regimens, chemical peels, and calming care for breakouts and sensitivity.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
 
-          <!-- Row 2: 3 Narrow -->
-          <a href="#booking" data-prefill="General dermatology consultation"
-            class="prefill-trigger group relative lg:col-span-2 h-72 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-3.webp" alt="Laser hair reduction" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-6 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Precision Laser</p>
-              <h3 class="font-serif text-2xl sm:text-[26px] font-medium mt-1">Laser Hair Reduction</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-2.5 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+            <a href="#booking" data-prefill="General dermatology consultation"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/featured-7.webp" alt="Laser resurfacing and toning" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Lasers &amp; Resurfacing</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Precision laser toning, diode reduction, and device-assisted clarity safely calibrated for Indian skin.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
+          </div>
 
-          <a href="#booking" data-prefill="Wrinkle treatments"
-            class="prefill-trigger group relative lg:col-span-2 h-72 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-4.webp" alt="Wrinkle care" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-6 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Aesthetics</p>
-              <h3 class="font-serif text-2xl sm:text-[26px] font-medium mt-1">Wrinkle Care</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-2.5 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+          <!-- Column 2: Tall Vertical Portrait · Tall Editorial Portrait (Staggered Offset) -->
+          <div class="contents lg:flex lg:flex-col lg:gap-11 lg:mt-10">
+            <a href="#booking" data-prefill="Skin sagging treatments"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[4/4.8] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/featured-1.webp" alt="Firming, HIFU and facial contour care" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Firming &amp; Contour</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Non-invasive HIFU, Thermage, and skin tightening plans for sculpted definition with minimal downtime.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
 
-          <a href="#booking" data-prefill="Wrinkle treatments"
-            class="prefill-trigger group relative lg:col-span-2 h-72 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-5.webp" alt="Fillers and threads" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-6 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Contour &amp; Lift</p>
-              <h3 class="font-serif text-2xl sm:text-[26px] font-medium mt-1">Fillers &amp; Threads</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-2.5 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+            <a href="#booking" data-prefill="Scars & open pores"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[3/4.2] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/featured-2.webp" alt="Acne scars and open pores care" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Scars &amp; Open Pores</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Measured subcision, MNRF, and Dermafrac programmes designed for noticeably refined texture.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
+          </div>
 
-          <!-- Row 3: 2 Wide -->
-          <a href="#booking" data-prefill="Hair fall & hair loss"
-            class="prefill-trigger group relative lg:col-span-3 h-72 sm:h-80 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-6.webp" alt="Hair and scalp care" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Follicle &amp; Scalp Science</p>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Hair &amp; Scalp Care</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-3 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+          <!-- Column 3: Short Landscape · Tall Portrait · Short Landscape -->
+          <div class="contents lg:flex lg:flex-col lg:gap-11">
+            <a href="#booking" data-prefill="Wrinkle treatments"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/wrinkle-care.jpg" alt="Fine lines and wrinkle aesthetics" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Lines &amp; Wrinkles</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Doctor-guided neuromodulators and subtle injectables to soften expression lines naturally.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
 
-          <a href="#booking" data-prefill="Acne treatment"
-            class="prefill-trigger group relative lg:col-span-3 h-72 sm:h-80 rounded-2xl overflow-hidden bg-espresso border border-gold/25 hover:border-gold/70 shadow-[0_20px_42px_-24px_rgba(30,20,15,0.45)] transition-all duration-500">
-            <img src="assets/home/featured-7.webp" alt="Lasers and resurfacing" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/90 via-espresso-deep/35 to-transparent">
-            </div>
-            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-ivory">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Procedural Dermatology</p>
-              <h3 class="font-serif text-2xl sm:text-3xl font-medium mt-1">Lasers &amp; Resurfacing</h3>
-              <span
-                class="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory/90 group-hover:text-gold-light mt-3 transition-colors">Explore Care <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" /></svg></span>
-            </div>
-          </a>
+            <a href="#booking" data-prefill="Pigmentation treatment"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/stock-pigmentation-clarity.jpg" alt="Pigmentation and melasma treatment" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Pigmentation &amp; Tone</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Custom peels and light therapy for melasma, sun spots, under-eye darkness, and uneven tone.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
+
+            <a href="#booking" data-prefill="Hair fall & hair loss"
+              class="condition-card prefill-trigger group block text-center">
+              <div class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/stock-hair-density.jpg" alt="Hair fall and scalp restoration" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3 class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">Hair Loss &amp; Scalp</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Root-cause diagnostics with PRP/GFC, mesotherapy, and exosomes for lasting follicle strength.
+                </p>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult on This →</span>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>
