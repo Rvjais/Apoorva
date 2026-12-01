@@ -239,6 +239,13 @@
       background: linear-gradient(90deg, transparent 0%, rgba(203, 164, 103, 0.72) 50%, transparent 100%);
     }
 
+    .text-gold-foil {
+      background: linear-gradient(135deg, #F4E1BC 0%, #CBA467 48%, #EED5A5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .royal-card-elev {
       box-shadow: 0 18px 42px -28px rgba(30, 20, 15, 0.25);
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -419,6 +426,20 @@
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Manrope"', 'system-ui', 'sans-serif'],
             signature: ['"Alex Brush"', 'cursive'],
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            kenburns: {
+              '0%': { transform: 'scale(1)' },
+              '100%': { transform: 'scale(1.05)' },
+            },
+          },
+          animation: {
+            marquee: 'marquee 48s linear infinite',
+            kenburns: 'kenburns 14s ease-out infinite alternate',
           },
         },
       },
@@ -621,9 +642,13 @@
     <!-- ===================================================================== -->
     <!-- 2. EDITORIAL SERVICE HERO (EDIT FOR NEW SERVICE)                      -->
     <!-- ===================================================================== -->
-    <section class="relative bg-espresso-deep text-ivory pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(203,164,103,0.16),transparent_62%)] pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-espresso-deep via-espresso-deep/95 to-espresso/90 pointer-events-none" aria-hidden="true"></div>
+    <section class="relative bg-espresso-deep text-ivory pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(203,164,103,0.18),transparent_60%)] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-36 -left-36 w-[460px] h-[460px] rounded-full bg-cocoa/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <p aria-hidden="true"
+        class="hidden sm:block absolute top-24 left-1/2 -translate-x-1/2 font-serif uppercase tracking-[0.12em] text-[11vw] lg:text-[138px] leading-none text-ivory/[0.03] select-none pointer-events-none whitespace-nowrap">
+        TONE &amp; CLARITY
+      </p>
 
       <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
         <!-- Breadcrumb -->
@@ -637,7 +662,7 @@
           </ol>
         </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14 items-center">
           <!-- Left: Editorial Service Title, Summary & Key Facts -->
           <div class="lg:col-span-6 space-y-6">
             <div class="flex items-center gap-3">
@@ -645,18 +670,18 @@
               <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-light">Clinical Dermatology · Tone &amp; Clarity</span>
             </div>
 
-            <h1 class="font-serif text-[36px] sm:text-5xl lg:text-[62px] font-medium text-ivory leading-[1.06] tracking-[-0.01em]">
+            <h1 class="font-serif text-[36px] sm:text-5xl lg:text-[64px] font-medium text-ivory leading-[1.05] tracking-[-0.01em]">
               Pigmentation &amp;<br />
-              <span class="font-editorial-italic text-gold-light">Melasma Care</span>
+              <span class="font-editorial-italic text-gold-foil">Melasma Care</span>
             </h1>
 
             <p class="text-base sm:text-lg text-ivory/85 leading-[1.75] max-w-xl font-normal">
-              Calm, progressive protocols designed around the biology of Indian skin tones—combining diagnostic pigment mapping, gentle clinical peels, low-fluence laser toning, and barrier-safe prescriptions.
+              Calm, progressive protocols calibrated around the biology of Indian skin tones—combining diagnostic pigment mapping, gentle clinical peels, low-fluence laser toning, and barrier-safe prescriptions.
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
-              <a href="#booking"
-                class="btn-royal-gold inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full">
+              <a href="#booking" data-prefill="Pigmentation & Melasma"
+                class="prefill-trigger btn-royal-gold inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] px-6 sm:px-8 py-3.5 sm:py-4 rounded-full">
                 <span>Book Skin Evaluation</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -670,41 +695,48 @@
             </div>
 
             <!-- Glance Specs Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-ivory/15">
-              <div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+              <div class="bg-ivory/[0.05] border border-gold/25 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-light/85">Assessment</p>
                 <p class="font-serif text-lg sm:text-xl text-ivory font-medium mt-0.5">1-on-1 M.D.</p>
               </div>
-              <div>
+              <div class="bg-ivory/[0.05] border border-gold/25 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-light/85">Core Care</p>
                 <p class="font-serif text-lg sm:text-xl text-ivory font-medium mt-0.5">Peels · Laser</p>
               </div>
-              <div>
+              <div class="bg-ivory/[0.05] border border-gold/25 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-light/85">Downtime</p>
                 <p class="font-serif text-lg sm:text-xl text-ivory font-medium mt-0.5">Minimal</p>
               </div>
-              <div>
+              <div class="bg-ivory/[0.05] border border-gold/25 rounded-xl px-3.5 py-2.5 backdrop-blur-sm">
                 <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-light/85">Consult Mode</p>
                 <p class="font-serif text-lg sm:text-xl text-ivory font-medium mt-0.5">Clinic &amp; Virtual</p>
               </div>
             </div>
           </div>
 
-          <!-- Right: Arched Portrait Showcase with Doctor Attribution Pill -->
+          <!-- Right: Double-Framed Arched Portrait Showcase -->
           <div class="lg:col-span-6 relative">
             <div class="relative max-w-[340px] sm:max-w-[420px] mx-auto lg:ml-auto">
-              <div class="atelier-arch-frame p-3.5 sm:p-4 border border-gold/45 rounded-t-[230px] rounded-b-2xl bg-espresso/50 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.65)]">
-                <div class="aspect-[4/4.5] rounded-t-[216px] rounded-b-xl overflow-hidden bg-espresso ring-1 ring-inset ring-gold/25">
+              <div class="absolute -inset-6 bg-[radial-gradient(circle_at_center,rgba(203,164,103,0.18),transparent_68%)] pointer-events-none" aria-hidden="true"></div>
+              <div class="atelier-arch-frame relative z-10 p-3.5 sm:p-4 border border-gold/55 rounded-t-[230px] rounded-b-2xl bg-espresso/55 shadow-[0_32px_72px_-22px_rgba(0,0,0,0.72)]">
+                <div class="aspect-[4/4.5] rounded-t-[216px] rounded-b-xl overflow-hidden bg-espresso ring-1 ring-inset ring-gold/30">
                   <img src="assets/home/stock-pigmentation-clarity.jpg"
                     alt="Pigmentation and melasma clinical assessment at Skinic" loading="eager"
-                    class="w-full h-full object-cover object-top" />
+                    class="w-full h-full object-cover object-top animate-kenburns" />
                 </div>
               </div>
 
-              <!-- Floating Doctor Trust Pill -->
-              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-8 z-20 flex items-center gap-3 bg-ivory text-espresso rounded-2xl p-3 pr-5 border border-gold/55 shadow-[0_18px_40px_-14px_rgba(15,10,7,0.7)]">
+              <!-- Top-Right Safety Seal -->
+              <div class="hidden sm:inline-flex items-center gap-2 absolute top-6 -right-4 z-20 px-3.5 py-1.5 rounded-full bg-espresso-deep/90 backdrop-blur-md border border-gold/55 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-light shadow-lg">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+                <span>Fitzpatrick IV–V Safe</span>
+              </div>
+
+              <!-- Bottom-Left Frosted Ivory Doctor Trust Pill -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-8 z-20 flex items-center gap-3 bg-ivory/95 backdrop-blur-md text-espresso rounded-2xl p-3 pr-5 border border-gold/60 shadow-[0_20px_44px_-14px_rgba(15,10,7,0.75)]">
                 <img src="assets/doctor/dr-apurva-aditi.jpg" alt="Dr. Apurva Aditi"
-                  class="w-11 h-11 rounded-full object-cover object-top ring-1 ring-gold/50 shrink-0" />
+                  class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-gold/50 shrink-0" />
                 <div class="leading-tight">
                   <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa">Evaluated By</p>
                   <p class="font-serif text-base font-semibold text-espresso">Dr. Apurva Aditi, M.D.</p>
@@ -712,6 +744,30 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2b. CLINICAL HIGHLIGHTS GOLDEN MARQUEE RIBBON                         -->
+    <!-- ===================================================================== -->
+    <section aria-label="Pigmentation care highlights"
+      class="bg-espresso-deep text-ivory py-2.5 sm:py-3.5 overflow-hidden border-y border-gold/40">
+      <div
+        class="flex w-max animate-marquee hover:[animation-play-state:paused] whitespace-nowrap text-[11px] sm:text-[13px] font-semibold tracking-[0.18em] uppercase cursor-default">
+        <div class="flex items-center gap-9 px-5">
+          <span>Diagnostic Pigment Mapping</span><span class="text-gold/90">✧</span>
+          <span>Medical Chemical Peels</span><span class="text-gold/90">✧</span>
+          <span>Low-Fluence Nd:YAG Laser Toning</span><span class="text-gold/90">✧</span>
+          <span>Barrier-First Prescriptions</span><span class="text-gold/90">✧</span>
+          <span class="text-gold-light font-bold">INDIAN SKIN SAFE PROTOCOL</span><span class="text-gold/90">✧</span>
+        </div>
+        <div class="flex items-center gap-9 px-5" aria-hidden="true">
+          <span>Diagnostic Pigment Mapping</span><span class="text-gold/90">✧</span>
+          <span>Medical Chemical Peels</span><span class="text-gold/90">✧</span>
+          <span>Low-Fluence Nd:YAG Laser Toning</span><span class="text-gold/90">✧</span>
+          <span>Barrier-First Prescriptions</span><span class="text-gold/90">✧</span>
+          <span class="text-gold-light font-bold">INDIAN SKIN SAFE PROTOCOL</span><span class="text-gold/90">✧</span>
         </div>
       </div>
     </section>
@@ -735,63 +791,121 @@
               Pigment rarely behaves identically across patients. Treating deep dermal melasma or sun-triggered spots with overly harsh scrubs or bleaching agents often triggers rebound darkening. Dr. Apurva maps depth, sensitivity, and triggers before recommending a single session.
             </p>
 
-            <div class="atelier-frame bg-gradient-to-b from-sand to-ivory rounded-2xl p-6 border border-gold/40">
+            <div class="atelier-frame bg-gradient-to-b from-sand to-ivory rounded-2xl p-6 sm:p-7 border border-gold/45 shadow-[0_18px_40px_-24px_rgba(30,20,15,0.28)]">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-cocoa">Clinical Principle</span>
+                <span class="text-gold text-xs">✦</span>
+              </div>
               <p class="font-editorial-italic text-2xl sm:text-[26px] text-espresso leading-snug">
                 &ldquo;Gentle consistency outperforms aggressive peels every time on melanin-rich skin.&rdquo;
               </p>
-              <div class="atelier-rule w-24 my-3"></div>
+              <div class="atelier-rule w-28 my-3.5"></div>
               <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cocoa">Dr. Apurva Aditi · Skinic MD</p>
             </div>
           </div>
 
-          <!-- Right: 6 Specific Pigmentation Concerns -->
+          <!-- Right: 6 Haute-Couture Condition Cards -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mobile-slider-md mobile-slider-bleed">
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">01 · Hormonal &amp; UV</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Melasma Patches</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Symmetrical brown-grey patches across cheeks, forehead, or upper lip managed with low-inflammation therapies and strict UV protection.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">01</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">Mixed Depth</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Melasma Patches</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Symmetrical brown-grey patches across cheeks, forehead, or upper lip managed with low-inflammation therapies and strict UV defence.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Pigmentation & Melasma"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Evaluate Melasma</span><span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">02 · Post-Acne Marks</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Post-Inflammatory Marks</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Dark spots left behind after acne flares or skin irritation fade faster with targeted peels and medical brightening actives.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">02</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">Epidermal</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Post-Inflammatory Marks</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Dark spots left behind after acne flares or skin irritation fade predictably with targeted peels and medical brightening actives.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Chemical Peels"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Fade Dark Marks</span><span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">03 · Solar Damage</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Sun Spots &amp; Tanning</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Cumulative UV darkening, freckles, and patchy sun spots addressed with selective pigment lasers and antioxidant routines.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">03</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">UV / Solar</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Sun Spots &amp; Tanning</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Cumulative UV darkening, freckles, and patchy sun spots addressed with selective pigment lasers and antioxidant routines.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Laser Toning"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Restore Radiance</span><span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">04 · Periorbital Tone</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Under-Eye Darkness</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Differentiates pigment-driven dark circles from vascular hollowing to pair gentle eye peels with appropriate barrier care.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">04</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">Periorbital</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Under-Eye Darkness</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Differentiates pigment-driven dark circles from vascular hollowing to pair gentle eye peels with supportive barrier care.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Under-Eye Darkness"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Eye Care Consult</span><span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">05 · Uneven Glow</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Perioral &amp; Forehead Tone</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Targeted restoration for uneven darkness around the mouth, corners of the chin, and brow zone.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">05</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">Surface Tone</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Perioral &amp; Forehead Tone</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Targeted restoration for uneven darkness around the mouth, corners of the chin, and brow zone.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Pigmentation & Melasma"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Balance Tone</span><span aria-hidden="true">→</span>
+              </a>
             </article>
 
-            <article class="royal-card-elev bg-gradient-to-b from-sand/65 to-ivory rounded-2xl p-6 border border-gold/25">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">06 · Regional Friction</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Neck &amp; Body Darkness</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2">
-                Addresses friction-related darkening, back acne marks, and uneven tone across neck, underarms, and elbows.
-              </p>
+            <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl p-6 border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="w-8 h-8 rounded-full bg-espresso-deep text-gold-light border border-gold/60 font-serif text-sm flex items-center justify-center shrink-0">06</span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full border border-gold/30">Friction / Body</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Neck &amp; Body Darkness</h3>
+                <p class="text-sm text-espresso-soft leading-relaxed mt-2">
+                  Addresses friction-related darkening, back acne marks, and uneven tone across neck, underarms, and elbows.
+                </p>
+              </div>
+              <a href="#booking" data-prefill="Pigmentation & Melasma"
+                class="prefill-trigger inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-cocoa hover:text-espresso mt-4 pt-3 border-t border-espresso/10 transition-colors">
+                <span>Discuss Options</span><span aria-hidden="true">→</span>
+              </a>
             </article>
           </div>
         </div>
@@ -802,7 +916,7 @@
     <!-- 4. MODALITIES & CLINICAL APPROACH (DARK ROYAL ARCHED CARDS)           -->
     <!-- ===================================================================== -->
     <section id="modalities" class="relative py-12 sm:py-16 lg:py-20 bg-espresso-deep text-ivory border-b border-gold/25 overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(203,164,103,0.12),transparent_65%)] pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(203,164,103,0.14),transparent_65%)] pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-12">
@@ -819,19 +933,24 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mobile-slider-md mobile-slider-bleed">
           <!-- Modality 1 -->
-          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] flex flex-col">
-            <div class="aspect-[4/3.8] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
+          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/50 hover:border-gold shadow-[0_24px_54px_-14px_rgba(0,0,0,0.72)] flex flex-col">
+            <div class="aspect-[4/3.7] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25">
               <img src="assets/home/stock-peel-application.jpg" alt="Medical-grade chemical peel application" loading="lazy"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">01 · Controlled Exfoliation</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-2">Medical Chemical Peels</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2.5 flex-1">
+            <div class="-mt-5 relative z-10 w-10 h-10 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-lg mx-auto flex items-center justify-center font-serif text-sm font-semibold">01</div>
+            <div class="px-2 pt-3 flex-1 flex flex-col text-center">
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">Controlled Exfoliation</span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Medical Chemical Peels</h3>
+              <p class="text-sm text-espresso-soft leading-relaxed mt-2 flex-1">
                 Layered glycolic, mandelic, lactic, or combination brightening peels selected for superficial or mixed pigment without irritation.
               </p>
-              <a href="#booking"
-                class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-5 border-t border-espresso/10 transition-colors">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">20 Min Visit</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">Zero Frosting</span>
+              </div>
+              <a href="#booking" data-prefill="Chemical Peels"
+                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-4 border-t border-espresso/10 transition-colors">
                 <span>Discuss Peels</span>
                 <span aria-hidden="true">→</span>
               </a>
@@ -839,19 +958,24 @@
           </article>
 
           <!-- Modality 2 -->
-          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] flex flex-col">
-            <div class="aspect-[4/3.8] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
+          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/50 hover:border-gold shadow-[0_24px_54px_-14px_rgba(0,0,0,0.72)] flex flex-col">
+            <div class="aspect-[4/3.7] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25">
               <img src="assets/home/laser-treatment.webp" alt="Q-switched laser toning procedure" loading="lazy"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">02 · Selective Targeting</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-2">Laser Toning (Nd:YAG)</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2.5 flex-1">
+            <div class="-mt-5 relative z-10 w-10 h-10 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-lg mx-auto flex items-center justify-center font-serif text-sm font-semibold">02</div>
+            <div class="px-2 pt-3 flex-1 flex flex-col text-center">
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">Selective Targeting</span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Laser Toning (Nd:YAG)</h3>
+              <p class="text-sm text-espresso-soft leading-relaxed mt-2 flex-1">
                 Low-fluence Q-switched laser pulses break down deeper melanin clusters safely while leaving surrounding healthy tissue calm.
               </p>
-              <a href="#booking"
-                class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-5 border-t border-espresso/10 transition-colors">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">Low-Fluence</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">Minimal Downtime</span>
+              </div>
+              <a href="#booking" data-prefill="Laser Toning"
+                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-4 border-t border-espresso/10 transition-colors">
                 <span>Discuss Laser Toning</span>
                 <span aria-hidden="true">→</span>
               </a>
@@ -859,19 +983,24 @@
           </article>
 
           <!-- Modality 3 -->
-          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] flex flex-col">
-            <div class="aspect-[4/3.8] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
+          <article class="atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/50 hover:border-gold shadow-[0_24px_54px_-14px_rgba(0,0,0,0.72)] flex flex-col">
+            <div class="aspect-[4/3.7] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25">
               <img src="assets/home/pigmentation-care.webp" alt="Clinical topical skincare and maintenance" loading="lazy"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">03 · Home Continuity</span>
-              <h3 class="font-serif text-2xl font-semibold text-espresso mt-2">Medical Home Regimen</h3>
-              <p class="text-sm text-espresso-soft leading-relaxed mt-2.5 flex-1">
+            <div class="-mt-5 relative z-10 w-10 h-10 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-lg mx-auto flex items-center justify-center font-serif text-sm font-semibold">03</div>
+            <div class="px-2 pt-3 flex-1 flex flex-col text-center">
+              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">Home Continuity</span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mt-1.5">Medical Home Regimen</h3>
+              <p class="text-sm text-espresso-soft leading-relaxed mt-2 flex-1">
                 Custom evening actives, barrier-repair creams, and iron-oxide photoprotection to prevent relapse between clinic sessions.
               </p>
-              <a href="#booking"
-                class="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-5 border-t border-espresso/10 transition-colors">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4">
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">Tinted SPF</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-parchment/70 text-[10px] font-bold uppercase tracking-[0.12em] text-espresso">PM Actives</span>
+              </div>
+              <a href="#booking" data-prefill="Pigmentation & Melasma"
+                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 mt-4 border-t border-espresso/10 transition-colors">
                 <span>Build Routine</span>
                 <span aria-hidden="true">→</span>
               </a>
@@ -882,13 +1011,13 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 5. CARE JOURNEY & INTERACTIVE ILLUSTRATIVE SLIDER (EDITABLE)          -->
+    <!-- 5. CARE JOURNEY TIMELINE + DEPTH DIAGNOSTIC + VISUAL SLIDER           -->
     <!-- ===================================================================== -->
     <section id="protocol" class="py-12 sm:py-16 lg:py-20 bg-sand border-b border-espresso/10">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <!-- Left: 4-Step Editorial Process -->
-          <div class="lg:col-span-7 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Left: Connected Champagne-Gold Timeline -->
+          <div class="lg:col-span-7 space-y-7">
             <div>
               <p class="text-[13px] font-bold uppercase tracking-[0.2em] text-cocoa mb-2">The Patient Journey</p>
               <h2 class="font-serif text-[30px] sm:text-5xl font-medium text-espresso leading-[1.12]">
@@ -896,53 +1025,60 @@
               </h2>
             </div>
 
-            <div class="space-y-4">
-              <div class="bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/30 flex items-start gap-4 sm:gap-5">
-                <span class="font-editorial-italic text-3xl sm:text-4xl text-cocoa leading-none shrink-0">01</span>
-                <div>
+            <div class="relative pl-12 sm:pl-16 space-y-5">
+              <!-- Continuous Vertical Gold Spine Line -->
+              <div class="absolute left-[19px] sm:left-[23px] top-4 bottom-6 w-[2px] bg-gradient-to-b from-gold via-gold/55 to-transparent" aria-hidden="true"></div>
+
+              <div class="timeline-step relative royal-card-elev bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/35">
+                <span class="absolute -left-12 sm:-left-16 top-5 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-md font-serif text-base sm:text-lg font-semibold flex items-center justify-center">01</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Pigment &amp; Barrier Assessment</h3>
-                  <p class="text-sm sm:text-[15px] text-espresso-soft mt-1 leading-relaxed">
-                    Dr. Apurva reviews existing products, sun exposure, and medical history to tell epidermal spots apart from deep melasma.
-                  </p>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full">Day 1 · 30 Min</span>
                 </div>
+                <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed">
+                  Dr. Apurva reviews existing products, sun exposure, and medical history to tell epidermal spots apart from deep melasma.
+                </p>
               </div>
 
-              <div class="bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/30 flex items-start gap-4 sm:gap-5">
-                <span class="font-editorial-italic text-3xl sm:text-4xl text-cocoa leading-none shrink-0">02</span>
-                <div>
-                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Skin Priming (Weeks 1–2)</h3>
-                  <p class="text-sm sm:text-[15px] text-espresso-soft mt-1 leading-relaxed">
-                    Stabilising the skin barrier with calming hydration, gentle brighteners, and sunscreen before any in-clinic procedure.
-                  </p>
+              <div class="timeline-step relative royal-card-elev bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/35">
+                <span class="absolute -left-12 sm:-left-16 top-5 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-md font-serif text-base sm:text-lg font-semibold flex items-center justify-center">02</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Skin Priming Phase</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full">Weeks 1–2</span>
                 </div>
+                <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed">
+                  Stabilising the skin barrier with calming hydration, gentle brighteners, and broad-spectrum SPF before in-clinic sessions.
+                </p>
               </div>
 
-              <div class="bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/30 flex items-start gap-4 sm:gap-5">
-                <span class="font-editorial-italic text-3xl sm:text-4xl text-cocoa leading-none shrink-0">03</span>
-                <div>
-                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Targeted Sessions (Spaced Safely)</h3>
-                  <p class="text-sm sm:text-[15px] text-espresso-soft mt-1 leading-relaxed">
-                    Short 20–30 minute peel or low-fluence laser visits scheduled every 2–4 weeks so skin brightens gradually without inflammation.
-                  </p>
+              <div class="timeline-step relative royal-card-elev bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/35">
+                <span class="absolute -left-12 sm:-left-16 top-5 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-md font-serif text-base sm:text-lg font-semibold flex items-center justify-center">03</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Targeted Sessions</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full">Every 2–4 Weeks</span>
                 </div>
+                <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed">
+                  Short 20–30 minute peel or low-fluence laser visits calibrated so tone clears steadily without rebound inflammation.
+                </p>
               </div>
 
-              <div class="bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/30 flex items-start gap-4 sm:gap-5">
-                <span class="font-editorial-italic text-3xl sm:text-4xl text-cocoa leading-none shrink-0">04</span>
-                <div>
+              <div class="timeline-step relative royal-card-elev bg-ivory rounded-2xl p-5 sm:p-6 border border-gold/35">
+                <span class="absolute -left-12 sm:-left-16 top-5 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-espresso-deep text-gold-light border-2 border-gold shadow-md font-serif text-base sm:text-lg font-semibold flex items-center justify-center">04</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Maintenance &amp; Relapse Prevention</h3>
-                  <p class="text-sm sm:text-[15px] text-espresso-soft mt-1 leading-relaxed">
-                    Stepping down to a simplified home routine so hard-won clarity lasts across seasons.
-                  </p>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-cocoa bg-sand px-2.5 py-1 rounded-full">Long-Term</span>
                 </div>
+                <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed">
+                  Stepping down cleanly to an effortless doctor-guided home routine so hard-won clarity holds across seasons.
+                </p>
               </div>
             </div>
           </div>
 
-          <!-- Right: Interactive Comparison Box + Clinic Highlight -->
+          <!-- Right: Interactive Slider + Melanin Depth Visual Guide -->
           <div class="lg:col-span-5 space-y-5">
             <div class="atelier-frame bg-ivory rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-gold/45 shadow-[0_24px_50px_-24px_rgba(30,20,15,0.28)]">
-              <div class="ba-box relative overflow-hidden rounded-xl aspect-square bg-parchment select-none">
+              <div class="ba-box relative overflow-hidden rounded-xl aspect-[4/3.4] bg-parchment select-none">
                 <img src="assets/home/pigmentation-care.webp" alt="Illustrative brighter skin clarity tone" loading="lazy"
                   class="w-full h-full object-cover brightness-105" />
                 <div class="ba-before absolute inset-0 overflow-hidden" style="width: 50%;">
@@ -967,6 +1103,49 @@
                   <h4 class="font-serif text-xl sm:text-2xl font-medium text-espresso">Tone &amp; Pigment Clarity</h4>
                 </div>
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-espresso-soft">Slide ↔</span>
+              </div>
+            </div>
+
+            <!-- Clinical Pigment Depth Guide Card -->
+            <div class="atelier-frame bg-espresso-deep text-ivory rounded-2xl p-6 border border-gold/45 shadow-[0_22px_48px_-20px_rgba(30,20,15,0.45)]">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">Why Depth Matters</p>
+                  <h4 class="font-serif text-xl font-medium text-ivory mt-0.5">Tailored by Skin Layer</h4>
+                </div>
+                <span class="text-gold-light text-xs">✦</span>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div class="bg-espresso/75 rounded-xl p-3 border border-gold/25">
+                  <div class="flex items-center justify-between font-bold uppercase tracking-[0.12em] text-gold-light mb-1.5">
+                    <span>Epidermal (Surface)</span>
+                    <span class="text-ivory/80">Peels + Rx</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-ivory/10 overflow-hidden">
+                    <div class="h-full w-1/3 rounded-full bg-gold-light"></div>
+                  </div>
+                </div>
+
+                <div class="bg-espresso/75 rounded-xl p-3 border border-gold/25">
+                  <div class="flex items-center justify-between font-bold uppercase tracking-[0.12em] text-gold-light mb-1.5">
+                    <span>Mixed Depth Melasma</span>
+                    <span class="text-ivory/80">Peel + Laser</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-ivory/10 overflow-hidden">
+                    <div class="h-full w-2/3 rounded-full bg-gold"></div>
+                  </div>
+                </div>
+
+                <div class="bg-espresso/75 rounded-xl p-3 border border-gold/25">
+                  <div class="flex items-center justify-between font-bold uppercase tracking-[0.12em] text-gold-light mb-1.5">
+                    <span>Dermal (Deep Pigment)</span>
+                    <span class="text-ivory/80">Q-Switched Nd:YAG</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-ivory/10 overflow-hidden">
+                    <div class="h-full w-full rounded-full bg-cocoa"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1618,6 +1797,13 @@
         chip.addEventListener('click', () => activateChip(chip.getAttribute('data-value')));
       });
 
+      document.querySelectorAll('.prefill-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const val = trigger.getAttribute('data-prefill');
+          if (val) activateChip(val);
+        });
+      });
+
       const dateInput = document.getElementById('input-date');
       if (dateInput) dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
 
@@ -1688,7 +1874,7 @@
         const revealSelectors = [
           '#overview article',
           '#modalities article',
-          '#protocol .space-y-4 > div',
+          '#protocol .timeline-step',
           '#expectations .atelier-frame',
           '#faqs details',
           '#clinic > div > div',
