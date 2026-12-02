@@ -331,99 +331,84 @@
       }
     }
 
-    @keyframes treatSlideRight {
-      0% {
-        transform: translate3d(-50%, 0, 0);
-      }
-
-      100% {
-        transform: translate3d(0%, 0, 0);
-      }
-    }
-
-    @keyframes treatSlideLeft {
-      0% {
-        transform: translate3d(0%, 0, 0);
-      }
-
-      100% {
-        transform: translate3d(-50%, 0, 0);
-      }
-    }
-
-    .treat-marquee-row {
-      overflow: hidden;
-      padding-top: 6px;
-      padding-bottom: 6px;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    }
-
-    .treat-marquee-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-    }
-
-    .treat-track-right {
-      animation: treatSlideRight 36s linear infinite;
-    }
-
-    .treat-track-left {
-      animation: treatSlideLeft 36s linear infinite;
-    }
-
-    .treat-marquee-row:hover .treat-marquee-track,
-    .treat-marquee-row:focus-within .treat-marquee-track {
-      animation-play-state: paused;
-    }
-
-    .treat-marquee-group {
-      display: flex;
-      flex-shrink: 0;
-      align-items: stretch;
-      gap: 1.5rem;
-      padding-right: 1.5rem;
-    }
-
-    .treat-marquee-card {
-      width: 260px;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .treat-marquee-card {
-        width: 285px;
-      }
-    }
-
     @media (min-width: 1024px) {
-      .treat-marquee-card {
-        width: 300px;
+      @keyframes masonryDown {
+        0% {
+          transform: translate3d(0, -50%, 0);
+        }
+
+        100% {
+          transform: translate3d(0, 0%, 0);
+        }
+      }
+
+      @keyframes masonryUp {
+        0% {
+          transform: translate3d(0, 0%, 0);
+        }
+
+        100% {
+          transform: translate3d(0, -50%, 0);
+        }
+      }
+
+      .services-marquee-col {
+        height: 760px;
+        overflow: hidden;
+        padding-left: 4px;
+        padding-right: 4px;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      }
+
+      .services-marquee-track {
+        will-change: transform;
+      }
+
+      .services-track-down {
+        animation: masonryDown 42s linear infinite;
+      }
+
+      .services-track-up {
+        animation: masonryUp 40s linear infinite;
+      }
+
+      .services-marquee-col:hover .services-marquee-track,
+      .services-marquee-col:focus-within .services-marquee-track {
+        animation-play-state: paused;
+      }
+
+      #services-masonry:not(.hidden),
+      #services-filtered-grid:not(.hidden) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.25rem;
+        align-items: start;
+      }
+
+      #services-filtered-grid .condition-media {
+        aspect-ratio: 16 / 10 !important;
       }
     }
 
-    #treatments-grid:not(.hidden) {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
+    #services-masonry.hidden,
+    #services-filtered-grid.hidden {
+      display: none !important;
     }
 
-    #treatments-grid>.treat-card {
-      width: 100%;
+    #services-masonry.hidden .services-marquee-track {
+      animation-play-state: paused !important;
     }
 
-    @media (min-width: 640px) {
-      #treatments-grid>.treat-card {
-        width: calc(50% - 0.75rem);
-        max-width: 310px;
+    @media (min-width: 1280px) {
+      .services-marquee-col {
+        height: 820px;
       }
     }
 
-    @media (min-width: 1024px) {
-      #treatments-grid>.treat-card {
-        width: 295px;
+    @media (max-width: 1023px) {
+      .services-masonry-group[aria-hidden="true"] {
+        display: none !important;
       }
     }
 
@@ -575,63 +560,6 @@
       }
     }
 
-    @media (max-width: 639px) {
-      .treat-marquee-card {
-        width: 215px !important;
-      }
-
-      .treat-marquee-card,
-      #treatments-grid .treat-card {
-        padding: 0.75rem 0.75rem 1rem !important;
-      }
-
-      .treat-marquee-card h3,
-      #treatments-grid .treat-card h3 {
-        font-size: 1.125rem !important;
-        line-height: 1.3 !important;
-        margin-top: 0.35rem !important;
-        margin-bottom: 0.85rem !important;
-      }
-
-      .treat-marquee-group {
-        gap: 0.875rem;
-        padding-right: 0.875rem;
-      }
-
-      .treat-marquee-card .aspect-\[4\/4\.3\],
-      #treatments-grid .aspect-\[4\/4\.3\] {
-        aspect-ratio: 4 / 3.75;
-        margin-bottom: 0.75rem !important;
-      }
-
-      #treatments-grid:not(.hidden) {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 0.875rem !important;
-        margin-left: -1rem;
-        margin-right: -1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        padding-bottom: 0.35rem;
-        scrollbar-width: none;
-      }
-
-      #treatments-grid:not(.hidden)::-webkit-scrollbar {
-        display: none;
-      }
-
-      #treatments-grid:not(.hidden)>.treat-card:not(.hidden) {
-        flex: 0 0 66vw !important;
-        max-width: 245px;
-        width: auto;
-        scroll-snap-align: start;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -643,19 +571,20 @@
         scroll-behavior: auto !important;
       }
 
-      .treat-marquee-track {
+      .services-masonry-group[aria-hidden="true"] {
+        display: none;
+      }
+
+      .services-marquee-track {
         animation: none !important;
         transform: none !important;
       }
 
-      .treat-marquee-row {
-        overflow-x: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-
-      .treat-marquee-group[aria-hidden="true"] {
-        display: none;
+      .services-marquee-col {
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
       }
 
       .reveal-ready .reveal-item {
@@ -909,10 +838,7 @@
               <li class="pt-3 mt-2 border-t border-espresso/15 space-y-1">
                 <a href="#services"
                   class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">Conditions
-                  We Treat →</a>
-                <a href="#treatments"
-                  class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">Signature
-                  Treatments →</a>
+                  &amp; Treatments →</a>
                 <a href="#care-directory"
                   class="mega-link block px-2.5 -mx-2.5 py-1.5 rounded-lg text-sm font-bold text-cocoa hover:bg-sand hover:text-espresso transition-colors">All
                   19 Services Directory →</a>
@@ -982,8 +908,7 @@
             <span>Services</span><span class="text-base text-gold">▾</span>
           </summary>
           <div class="mt-2.5 space-y-1.5 text-sm text-ivory/85 bg-espresso/60 rounded-2xl p-3.5">
-            <a href="#services" class="mobile-nav-link block py-1 hover:text-gold">Care Areas</a>
-            <a href="#treatments" class="mobile-nav-link block py-1 hover:text-gold">Signature Treatments</a>
+            <a href="#services" class="mobile-nav-link block py-1 hover:text-gold">Conditions &amp; Treatments</a>
             <a href="#care-directory" class="mobile-nav-link block py-1 hover:text-gold">All 19 Treatments</a>
             <a href="#concerns" class="mobile-nav-link block py-1 hover:text-gold">Concern Finder</a>
           </div>
@@ -1523,29 +1448,53 @@
     <!-- ===================================================================== -->
     <section id="services"
       class="relative py-12 sm:py-16 lg:py-24 bg-gradient-to-b from-ivory via-[#FAF6F0] to-sand/45 border-t border-espresso/10 overflow-hidden">
+      <span id="treatments" class="scroll-mt-24 absolute top-0 left-0 pointer-events-none" aria-hidden="true"></span>
       <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <!-- Layered Editorial Watermark Heading -->
-        <div class="relative mb-10 sm:mb-14">
-          <p aria-hidden="true"
-            class="font-serif uppercase tracking-[0.06em] text-[11.5vw] sm:text-[74px] lg:text-[116px] leading-none text-espresso/[0.065] select-none pointer-events-none whitespace-nowrap">
-            WE INSPIRE YOU
-          </p>
-          <div class="relative z-10 -mt-5 sm:-mt-10 lg:-mt-16 max-w-2xl">
-            <h2 class="font-serif text-[30px] sm:text-5xl lg:text-[54px] font-medium text-espresso leading-[1.1]">
-              Just A Few of the Conditions <span class="font-editorial-italic text-cocoa">We Treat&hellip;</span>
-            </h2>
-            <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed mt-3 max-w-xl">
-              Dr. Apurva Aditi creates natural enhancements and evidence-led protocols across clinical dermatology,
-              restorative hair &amp; scalp care, and non-invasive laser aesthetics.
+        <!-- Layered Editorial Watermark Heading + Category Sorting Filter -->
+        <div class="relative mb-10 sm:mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p aria-hidden="true"
+              class="font-serif uppercase tracking-[0.06em] text-[11.5vw] sm:text-[74px] lg:text-[116px] leading-none text-espresso/[0.065] select-none pointer-events-none whitespace-nowrap">
+              WE INSPIRE YOU
             </p>
+            <div class="relative z-10 -mt-5 sm:-mt-10 lg:-mt-16">
+              <h2 class="font-serif text-[30px] sm:text-5xl lg:text-[54px] font-medium text-espresso leading-[1.1]">
+                Just A Few of the Conditions <span class="font-editorial-italic text-cocoa">We Treat&hellip;</span>
+              </h2>
+              <p class="text-sm sm:text-[15px] text-espresso-soft leading-relaxed mt-3 max-w-xl">
+                Dr. Apurva Aditi creates natural enhancements and evidence-led protocols across clinical dermatology,
+                restorative hair &amp; scalp care, and non-invasive laser aesthetics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sorting / Filter Method (Monochrome Espresso & Ivory Pills) -->
+          <div role="tablist" aria-label="Filter treatments and conditions"
+            class="relative z-10 flex flex-wrap gap-2 mobile-tabs-rail max-w-full lg:pb-1">
+            <button type="button" data-service-filter="all" aria-selected="true"
+              class="service-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-espresso text-ivory border border-espresso shadow-sm transition-all whitespace-nowrap">All
+              Specialties</button>
+            <button type="button" data-service-filter="skin" aria-selected="false"
+              class="service-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/90 text-espresso hover:border-espresso/45 border border-espresso/15 transition-all whitespace-nowrap">Skin
+              &amp; Peels</button>
+            <button type="button" data-service-filter="hair" aria-selected="false"
+              class="service-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/90 text-espresso hover:border-espresso/45 border border-espresso/15 transition-all whitespace-nowrap">Hair
+              &amp; Scalp</button>
+            <button type="button" data-service-filter="aesthetics" aria-selected="false"
+              class="service-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/90 text-espresso hover:border-espresso/45 border border-espresso/15 transition-all whitespace-nowrap">Aesthetics</button>
+            <button type="button" data-service-filter="acne" aria-selected="false"
+              class="service-filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/90 text-espresso hover:border-espresso/45 border border-espresso/15 transition-all whitespace-nowrap">Acne
+              &amp; Lasers</button>
           </div>
         </div>
 
-        <!-- Asymmetric 3-Column Editorial Masonry (Desktop) · Smooth Snap Slider (Mobile) -->
-        <div class="mobile-slider-lg mobile-slider-bleed lg:grid lg:grid-cols-3 lg:gap-9 lg:items-start">
-          <!-- Column 1: Short Landscape · Tall Portrait · Short Landscape -->
-          <div class="contents lg:flex lg:flex-col lg:gap-11">
-            <a href="#booking" data-prefill="Skin sagging treatments"
+        <!-- 3-Column Infinite Vertical Marquee (Desktop) · Smooth Snap Slider (Mobile) -->
+        <div id="services-masonry" class="mobile-slider-lg mobile-slider-bleed">
+          <!-- Column 1 (Side Left - Moves DOWN): 4 Monochrome Cards -->
+          <div class="contents lg:block services-marquee-col">
+            <div class="contents lg:flex lg:flex-col services-marquee-track services-track-down">
+              <div class="contents lg:flex lg:flex-col lg:gap-11 lg:pb-11 services-masonry-group">
+            <a href="#booking" data-category="skin" data-prefill="Skin sagging treatments"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1565,7 +1514,7 @@
               </div>
             </a>
 
-            <a href="#booking" data-prefill="Acne treatment"
+            <a href="#booking" data-category="acne" data-prefill="Acne treatment"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1585,10 +1534,30 @@
               </div>
             </a>
 
-            <a href="#booking" data-prefill="General dermatology consultation"
+            <a href="#booking" data-category="skin" data-prefill="General dermatology consultation"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/peel-treatment.webp" alt="Chemical peels and medi-facials" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3
+                  class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">
+                  Peels &amp; Medi-Facials</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Barrier renewal through calibrated medical peels and restorative facial therapies.
+                </p>
+                <span
+                  class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult
+                  on This →</span>
+              </div>
+            </a>
+
+            <a href="#booking" data-category="acne" data-prefill="General dermatology consultation"
+              class="condition-card prefill-trigger group block text-center">
+              <div
+                class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
                 <img src="assets/home/featured-7.webp" alt="Laser resurfacing and toning" loading="lazy"
                   class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
               </div>
@@ -1605,11 +1574,15 @@
                   on This →</span>
               </div>
             </a>
+              </div>
+            </div>
           </div>
 
-          <!-- Column 2: Tall Vertical Portrait · Tall Editorial Portrait (Staggered Offset) -->
-          <div class="contents lg:flex lg:flex-col lg:gap-11 lg:mt-10">
-            <a href="#booking" data-prefill="Skin sagging treatments"
+          <!-- Column 2 (Center - Moves UP): 4 Monochrome Cards -->
+          <div class="contents lg:block services-marquee-col">
+            <div class="contents lg:flex lg:flex-col services-marquee-track services-track-up">
+              <div class="contents lg:flex lg:flex-col lg:gap-11 lg:pb-11 services-masonry-group">
+            <a href="#booking" data-category="aesthetics" data-prefill="Skin sagging treatments"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[4/4.8] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1629,7 +1602,27 @@
               </div>
             </a>
 
-            <a href="#booking" data-prefill="Scars & open pores"
+            <a href="#booking" data-category="hair" data-prefill="Hair fall & hair loss"
+              class="condition-card prefill-trigger group block text-center">
+              <div
+                class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/mesotherapy.jpg" alt="Mesotherapy and exosomes scalp care" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3
+                  class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">
+                  Mesotherapy &amp; Exosomes</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Regenerative growth-factor scalp protocols engineered to strengthen follicles naturally.
+                </p>
+                <span
+                  class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult
+                  on This →</span>
+              </div>
+            </a>
+
+            <a href="#booking" data-category="acne" data-prefill="Scars & open pores"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[3/4.2] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1648,11 +1641,35 @@
                   on This →</span>
               </div>
             </a>
+
+            <a href="#booking" data-category="aesthetics" data-prefill="Skin sagging treatments"
+              class="condition-card prefill-trigger group block text-center">
+              <div
+                class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/fillers.webp" alt="Fillers, HIFU and Thermage aesthetics" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3
+                  class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">
+                  Fillers, HIFU &amp; Thermage</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Subtle facial lift and balanced contour harmonisation with conservative M.D. precision.
+                </p>
+                <span
+                  class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult
+                  on This →</span>
+              </div>
+            </a>
+              </div>
+            </div>
           </div>
 
-          <!-- Column 3: Short Landscape · Tall Portrait · Short Landscape -->
-          <div class="contents lg:flex lg:flex-col lg:gap-11">
-            <a href="#booking" data-prefill="Wrinkle treatments"
+          <!-- Column 3 (Side Right - Moves DOWN): 4 Monochrome Cards -->
+          <div class="contents lg:block services-marquee-col">
+            <div class="contents lg:flex lg:flex-col services-marquee-track services-track-down">
+              <div class="contents lg:flex lg:flex-col lg:gap-11 lg:pb-11 services-masonry-group">
+            <a href="#booking" data-category="aesthetics" data-prefill="Wrinkle treatments"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1672,7 +1689,7 @@
               </div>
             </a>
 
-            <a href="#booking" data-prefill="Pigmentation treatment"
+            <a href="#booking" data-category="skin" data-prefill="Pigmentation treatment"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
@@ -1693,10 +1710,30 @@
               </div>
             </a>
 
-            <a href="#booking" data-prefill="Hair fall & hair loss"
+            <a href="#booking" data-category="acne" data-prefill="General dermatology consultation"
               class="condition-card prefill-trigger group block text-center">
               <div
                 class="condition-media lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
+                <img src="assets/home/skin-tag-removal.jpg" alt="Skin tag and wart removal procedure" loading="lazy"
+                  class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
+              </div>
+              <div class="pt-4 px-2">
+                <h3
+                  class="font-serif text-xl sm:text-[26px] font-medium text-espresso group-hover:text-cocoa transition-colors">
+                  Skin Tag &amp; Wart Removal</h3>
+                <p class="text-xs sm:text-[13px] text-espresso-soft leading-relaxed mt-1.5 max-w-[265px] mx-auto">
+                  Safe outpatient dermatosurgery for skin tags, warts, and benign lesions cleanly excised.
+                </p>
+                <span
+                  class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cocoa mt-2.5 opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Consult
+                  on This →</span>
+              </div>
+            </a>
+
+            <a href="#booking" data-category="hair" data-prefill="Hair fall & hair loss"
+              class="condition-card prefill-trigger group block text-center">
+              <div
+                class="condition-media lg:aspect-[3/4.1] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
                 <img src="assets/home/stock-hair-density.jpg" alt="Hair fall and scalp restoration" loading="lazy"
                   class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover object-top group-hover:scale-[1.04] transition-all duration-700" />
               </div>
@@ -1712,247 +1749,17 @@
                   on This →</span>
               </div>
             </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 7. SIGNATURE TREATMENTS — ARCHED GALLERY + SEARCHABLE DIRECTORY       -->
-    <!-- ===================================================================== -->
-    <section id="treatments"
-      class="py-10 sm:py-14 lg:py-20 bg-espresso-deep text-ivory relative overflow-hidden border-y border-gold/25">
-      <div
-        class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(203,164,103,0.12),transparent_65%)] pointer-events-none"
-        aria-hidden="true"></div>
-      <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
-          <div class="max-w-xl">
-            <p class="text-[13px] font-bold uppercase tracking-[0.2em] text-gold-light mb-2">19 Treatments &amp;
-              Services</p>
-            <h2 class="font-serif text-[30px] sm:text-5xl font-medium text-ivory leading-[1.12]">
-              Signature <span class="font-editorial-italic text-gold-light">Treatments</span>
-            </h2>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5 mobile-tabs-rail">
-            <button type="button" data-filter="all"
-              class="treat-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-gold text-espresso-deep border border-gold transition-all">All
-              Specialties</button>
-            <button type="button" data-filter="skin"
-              class="treat-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all border border-gold/30">Skin
-              &amp; Peels</button>
-            <button type="button" data-filter="hair"
-              class="treat-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all border border-gold/30">Hair
-              &amp; Scalp</button>
-            <button type="button" data-filter="aesthetics"
-              class="treat-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all border border-gold/30">Aesthetics</button>
-            <button type="button" data-filter="acne"
-              class="treat-filter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] bg-ivory/10 text-ivory hover:bg-ivory/20 transition-all border border-gold/30">Acne
-              &amp; Lasers</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Dual Sliding Marquee for All Specialties (Top: L->R, Bottom: R->L) -->
-        <div id="treatments-marquee" class="space-y-4 sm:space-y-6" aria-label="Featured treatments showcase">
-          <div class="treat-marquee-row">
-            <div id="treatments-marquee-top" class="treat-marquee-track treat-track-right"></div>
-          </div>
-          <div class="treat-marquee-row">
-            <div id="treatments-marquee-bottom" class="treat-marquee-track treat-track-left"></div>
-          </div>
-        </div>
-
-        <!-- Static Filtered Cards Container (Revealed on Category Tabs) -->
-        <div id="treatments-grid" class="hidden">
-          <article data-category="skin"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/pigmentation-care.webp" alt="Pigmentation Care" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">01 · Clarity &amp; Tone</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Pigmentation &amp; Melasma</h3>
-              <a href="#booking" data-prefill="Pigmentation treatment"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="hair"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/hair-treatment.webp" alt="Hair Fall and Scalp Care" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">02 · Density &amp; Scalp</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Hair Fall &amp; Scalp Care</h3>
-              <a href="#booking" data-prefill="Hair fall & hair loss"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="aesthetics"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/wrinkle-care.jpg" alt="Wrinkle Treatments" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">03 · Fine Lines</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Wrinkle Treatments</h3>
-              <a href="#booking" data-prefill="Wrinkle treatments"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="acne"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/resurfacing.webp" alt="Acne and Scar Revision" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">04 · Texture &amp; Pores</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Acne, Scars &amp; Pores</h3>
-              <a href="#booking" data-prefill="Acne treatment"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="aesthetics"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/fillers.webp" alt="Fillers and Threads" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">05 · Lift &amp; Harmony</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Fillers, HIFU &amp; Thermage</h3>
-              <a href="#booking" data-prefill="Skin sagging treatments"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="skin"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/peel-treatment.webp" alt="Chemical Peels and Rejuvenation" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">06 · Barrier Renewal</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Peels &amp; Medi-Facials</h3>
-              <a href="#booking" data-prefill="General dermatology consultation"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="hair"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/mesotherapy.jpg" alt="Mesotherapy and Exosomes" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">07 · Regenerative</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Mesotherapy &amp; Exosomes</h3>
-              <a href="#booking" data-prefill="Hair fall & hair loss"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-category="acne"
-            class="treat-card atelier-arch-frame royal-card-elev group bg-gradient-to-b from-ivory to-sand/95 rounded-t-[170px] rounded-b-2xl p-4 pb-6 border border-gold/45 hover:border-gold shadow-[0_24px_50px_-14px_rgba(0,0,0,0.68)] transition-all duration-300 flex flex-col">
-            <div
-              class="aspect-[4/4.3] rounded-t-[155px] rounded-b-xl overflow-hidden bg-parchment ring-1 ring-inset ring-gold/25 mb-5">
-              <img src="assets/home/skin-tag-removal.jpg" alt="Skin Tag and Wart Removal" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-            </div>
-            <div class="px-2 flex-1 flex flex-col text-center">
-              <span class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">08 · Dermatosurgery</span>
-              <h3
-                class="font-serif text-2xl font-semibold text-espresso leading-snug mt-2 mb-5 flex-1 flex items-center justify-center">
-                Skin Tag &amp; Wart Removal</h3>
-              <a href="#booking" data-prefill="General dermatology consultation"
-                class="prefill-trigger inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-espresso group-hover:text-cocoa pt-4 border-t border-espresso/10 transition-colors">
-                <span>Consult on This</span><svg
-                  class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
-                  stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-        </div>
+        <!-- Filtered Monochrome Grid (Activated When Selecting a Category Tab) -->
+        <div id="services-filtered-grid" class="hidden mobile-slider-lg mobile-slider-bleed"></div>
 
         <!-- Complete Searchable 19-Service Directory -->
         <div id="care-directory"
-          class="atelier-frame mt-8 sm:mt-12 bg-sand text-espresso rounded-2xl p-5 sm:p-9 border border-gold/40 shadow-[0_24px_54px_-18px_rgba(0,0,0,0.6)] scroll-mt-24">
+          class="atelier-frame mt-10 sm:mt-14 bg-ivory text-espresso rounded-2xl p-5 sm:p-9 border border-gold/40 shadow-[0_22px_48px_-24px_rgba(30,20,15,0.2)] scroll-mt-24">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-cocoa">Complete Directory</p>
@@ -1962,63 +1769,63 @@
             <div class="relative w-full md:w-72">
               <input id="directory-search" type="search" placeholder="Search any treatment..."
                 aria-label="Search treatments"
-                class="w-full rounded-full bg-ivory border border-espresso/20 focus:border-cocoa px-5 py-2.5 text-sm text-espresso placeholder:text-espresso-soft/60 focus:outline-none" />
+                class="w-full rounded-full bg-sand/55 border border-espresso/20 focus:border-cocoa px-5 py-2.5 text-sm text-espresso placeholder:text-espresso-soft/60 focus:outline-none" />
             </div>
           </div>
           <div id="directory-list" class="flex flex-wrap gap-2 sm:gap-2.5 text-xs sm:text-sm font-medium text-espresso">
             <a href="#booking" data-prefill="Acne treatment"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Acne
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Acne
               Treatment</a>
             <a href="#booking" data-prefill="Pigmentation treatment"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Pigmentation
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Pigmentation
               Treatment</a>
             <a href="#booking" data-prefill="Scars & open pores"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Scars
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Scars
               &amp; Open Pores</a>
             <a href="#booking" data-prefill="Hair fall & hair loss"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Hair
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Hair
               Fall &amp; Hair Loss</a>
             <a href="#booking" data-prefill="Hair fall & hair loss"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dandruff
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dandruff
               Care</a>
             <a href="#booking" data-prefill="Hair fall & hair loss"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Mesotherapy
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Mesotherapy
               &amp; Exosomes</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Laser
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Laser
               Hair Reduction</a>
             <a href="#booking" data-prefill="Acne treatment"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Lasers
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Lasers
               &amp; Resurfacing</a>
             <a href="#booking" data-prefill="Pigmentation treatment"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Peels</a>
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Peels</a>
             <a href="#booking" data-prefill="Scars & open pores"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dermafrac</a>
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dermafrac</a>
             <a href="#booking" data-prefill="Pigmentation treatment"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
               Rejuvenation</a>
             <a href="#booking" data-prefill="Wrinkle treatments"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Wrinkle
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Wrinkle
               Treatments</a>
             <a href="#booking" data-prefill="Skin sagging treatments"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
               Sagging Treatments</a>
             <a href="#booking" data-prefill="Wrinkle treatments"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dark
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Dark
               Circle Reduction</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Facials</a>
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Facials</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skin
               Tag &amp; Wart Removal</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Lymphatic
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Lymphatic
               Drainage Therapy</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">IV
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">IV
               Drips</a>
             <a href="#booking" data-prefill="General dermatology consultation"
-              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-ivory border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skincare
+              class="prefill-trigger directory-pill px-4 py-2 rounded-full bg-sand/65 border border-espresso/15 hover:border-cocoa hover:bg-espresso hover:text-ivory transition-colors">Skincare
               Routines</a>
           </div>
         </div>
@@ -3204,71 +3011,55 @@
         });
       });
 
-      // 4. Treatment Category Filter & Directory Search
-      const treatFilters = document.querySelectorAll('.treat-filter');
-      const treatMarquee = document.getElementById('treatments-marquee');
-      const treatMarqueeTop = document.getElementById('treatments-marquee-top');
-      const treatMarqueeBottom = document.getElementById('treatments-marquee-bottom');
-      const treatGrid = document.getElementById('treatments-grid');
-      const treatCards = treatGrid ? Array.from(treatGrid.querySelectorAll('.treat-card')) : [];
+      // 4. Unified Monochrome Category Filter & Directory Search
+      const serviceFilterBtns = document.querySelectorAll('.service-filter-btn');
+      const servicesMasonry = document.getElementById('services-masonry');
+      const servicesFilteredGrid = document.getElementById('services-filtered-grid');
+      const origServiceCards = servicesMasonry
+        ? Array.from(servicesMasonry.querySelectorAll('.services-masonry-group:not([aria-hidden="true"]) .condition-card'))
+        : [];
 
-      const populateMarqueeTrack = (track, cards) => {
-        if (!track || !cards.length) return;
-        track.innerHTML = '';
-        for (let copy = 0; copy < 2; copy += 1) {
-          const group = document.createElement('div');
-          group.className = 'treat-marquee-group';
-          if (copy === 1) group.setAttribute('aria-hidden', 'true');
-          cards.forEach((sourceCard) => {
-            const clone = sourceCard.cloneNode(true);
-            clone.classList.remove('hidden', 'reveal-item', 'is-visible', 'panel-fade');
-            clone.classList.add('treat-marquee-card');
-            clone.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-              img.setAttribute('loading', 'eager');
-            });
-            if (copy === 1) {
-              clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
-            }
-            group.appendChild(clone);
-          });
-          track.appendChild(group);
-        }
-      };
-
-      const splitIndex = Math.ceil(treatCards.length / 2);
-      populateMarqueeTrack(treatMarqueeTop, treatCards.slice(0, splitIndex));
-      populateMarqueeTrack(treatMarqueeBottom, treatCards.slice(splitIndex));
-
-      treatFilters.forEach((btn) => {
+      serviceFilterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          treatFilters.forEach((b) => {
-            b.classList.remove('bg-gold', 'text-espresso-deep', 'border-gold');
-            b.classList.add('bg-ivory/10', 'text-ivory', 'border-gold/30', 'hover:bg-ivory/20');
+          const filter = btn.getAttribute('data-service-filter');
+          serviceFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-espresso', active);
+            b.classList.toggle('text-ivory', active);
+            b.classList.toggle('border-espresso', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('bg-ivory/90', !active);
+            b.classList.toggle('text-espresso', !active);
+            b.classList.toggle('border-espresso/15', !active);
+            b.classList.toggle('hover:border-espresso/45', !active);
           });
-          btn.classList.add('bg-gold', 'text-espresso-deep', 'border-gold');
-          btn.classList.remove('bg-ivory/10', 'text-ivory', 'border-gold/30', 'hover:bg-ivory/20');
 
           const isAll = filter === 'all';
-          if (treatMarquee) {
-            treatMarquee.classList.toggle('hidden', !isAll);
+          if (servicesMasonry) {
+            servicesMasonry.classList.toggle('hidden', !isAll);
             if (isAll) {
-              if (treatMarquee.classList.contains('reveal-item')) {
-                treatMarquee.classList.add('is-visible');
-              }
-              reanimate(treatMarquee, 'panel-fade');
+              servicesMasonry.classList.add('is-visible');
+              reanimate(servicesMasonry, 'panel-fade');
             }
           }
-          if (treatGrid) {
-            treatGrid.classList.toggle('hidden', isAll);
-          }
-
-          if (!isAll) {
-            treatCards.forEach((card) => {
-              const match = card.getAttribute('data-category') === filter;
-              card.classList.toggle('hidden', !match);
-              if (match) reanimate(card, 'panel-fade');
-            });
+          if (servicesFilteredGrid) {
+            servicesFilteredGrid.classList.toggle('hidden', isAll);
+            servicesFilteredGrid.scrollLeft = 0;
+            servicesFilteredGrid.innerHTML = '';
+            if (!isAll) {
+              origServiceCards
+                .filter((card) => card.getAttribute('data-category') === filter)
+                .forEach((sourceCard) => {
+                  const clone = sourceCard.cloneNode(true);
+                  clone.classList.remove('hidden', 'reveal-item', 'is-visible');
+                  clone.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                    img.setAttribute('loading', 'eager');
+                  });
+                  servicesFilteredGrid.appendChild(clone);
+                });
+              reanimate(servicesFilteredGrid, 'panel-fade');
+            }
           }
         });
       });
@@ -3424,11 +3215,26 @@
         chip.addEventListener('click', () => activateChip(chip.getAttribute('data-value')));
       });
 
-      document.querySelectorAll('.prefill-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          const val = trigger.getAttribute('data-prefill');
-          if (val) activateChip(val);
+      // 7b. Seamless Dual-Direction Masonry Marquee Clones
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('#services .services-marquee-track').forEach((track) => {
+          const origGroup = track.querySelector('.services-masonry-group');
+          if (!origGroup) return;
+          origGroup.querySelectorAll('img').forEach((img) => {
+            img.loading = 'eager';
+          });
+          const clone = origGroup.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+          track.appendChild(clone);
         });
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.prefill-trigger');
+        if (!trigger) return;
+        const val = trigger.getAttribute('data-prefill');
+        if (val) activateChip(val);
       });
 
       const dateInput = document.getElementById('input-date');
@@ -3554,8 +3360,7 @@
       if (!prefersReduced && 'IntersectionObserver' in window) {
         const revealSelectors = [
           '#philosophy .grid > div',
-          '#services .prefill-trigger',
-          '#treatments-marquee',
+          '#services-masonry',
           '#care-directory',
           '#concerns .concern-item',
           '#proto-card',

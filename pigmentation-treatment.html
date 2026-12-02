@@ -258,6 +258,103 @@
       box-shadow: 0 24px 48px -22px rgba(30, 20, 15, 0.34), 0 0 0 1px rgba(203, 164, 103, 0.34);
     }
 
+    /* Full-Bleed Silk Atelier Condition Portals */
+    .type-card-wrap {
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease;
+    }
+
+    .type-portal-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow: 0 20px 44px -22px rgba(30, 20, 15, 0.45);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease;
+    }
+
+    .type-portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(108deg, transparent 22%, rgba(244, 225, 188, 0.24) 50%, transparent 78%);
+      transform: translateX(-160%) skewX(-18deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .type-portal-card::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(231, 206, 157, 0.32);
+      border-radius: 15px;
+      pointer-events: none;
+      z-index: 5;
+      transition: border-color 0.38s ease, inset 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .type-glare {
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(244, 225, 188, 0.22),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .type-portal-card:hover {
+      box-shadow: 0 30px 60px -18px rgba(30, 20, 15, 0.56), 0 0 0 1px rgba(203, 164, 103, 0.52);
+    }
+
+    .type-portal-card:hover::before {
+      transform: translateX(270%) skewX(-18deg);
+    }
+
+    .type-portal-card:hover::after {
+      inset: 11px;
+      border-color: rgba(231, 206, 157, 0.78);
+    }
+
+    .type-portal-card:hover .type-glare {
+      opacity: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .types-spotlight-grid:hover .type-card-wrap:not(:hover) {
+        opacity: 0.7;
+        filter: saturate(0.82);
+        transform: scale(0.985);
+      }
+
+      .type-card-wrap:hover {
+        transform: translateY(-6px);
+        z-index: 10;
+      }
+    }
+
+    @keyframes typeCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .type-card-enter {
+      animation: typeCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .royal-input {
       background-color: rgba(242, 233, 221, 0.42);
       border: 1px solid rgba(48, 33, 25, 0.14);
@@ -800,112 +897,213 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. TYPES OF PIGMENTATION TREATED                                      -->
+    <!-- 3. TYPES OF PIGMENTATION TREATED (ANIMATED ATELIER PORTAL CARDS)      -->
     <!-- ===================================================================== -->
     <section id="types" class="py-14 sm:py-16 lg:py-20 bg-sand/70 border-b border-espresso/10">
       <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14">
-        <div class="text-center max-w-xl mx-auto mb-9 sm:mb-12">
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-cocoa mb-2">Conditions We Treat</p>
-          <h2 class="font-serif text-[30px] sm:text-4xl lg:text-[46px] font-medium text-espresso leading-[1.12]">
-            Types of <span class="font-editorial-italic text-cocoa">Pigmentation</span>
-          </h2>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9 sm:mb-12">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-cocoa mb-2">Conditions We Treat</p>
+            <h2 class="font-serif text-[30px] sm:text-4xl lg:text-[46px] font-medium text-espresso leading-[1.12]">
+              Types of <span class="font-editorial-italic text-cocoa">Pigmentation</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Concern Category Filter -->
+          <div role="tablist" aria-label="Filter pigmentation concerns"
+            class="inline-flex items-center gap-1.5 bg-ivory/90 backdrop-blur-md p-1.5 rounded-full border border-gold/45 shadow-[0_12px_28px_-16px_rgba(30,20,15,0.2)] mobile-tabs-rail max-w-full">
+            <button type="button" data-type-filter="all" aria-selected="true"
+              class="type-filter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] bg-espresso-deep text-gold-light shadow-sm transition-all whitespace-nowrap">
+              All (6)
+            </button>
+            <button type="button" data-type-filter="face" aria-selected="false"
+              class="type-filter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] text-espresso-soft hover:text-espresso transition-all whitespace-nowrap">
+              Melasma &amp; Tone
+            </button>
+            <button type="button" data-type-filter="spots" aria-selected="false"
+              class="type-filter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] text-espresso-soft hover:text-espresso transition-all whitespace-nowrap">
+              Spots &amp; Marks
+            </button>
+            <button type="button" data-type-filter="eye-body" aria-selected="false"
+              class="type-filter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] text-espresso-soft hover:text-espresso transition-all whitespace-nowrap">
+              Eye &amp; Body
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mobile-slider-md mobile-slider-bleed">
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+        <div id="types-grid" class="types-spotlight-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mobile-slider-md mobile-slider-bleed">
+          <!-- Card 01 -->
+          <article class="type-card-wrap" data-type-cat="face">
+            <a href="#booking" data-prefill="Pigmentation & Melasma"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/melasma-patches.jpg" alt="Symmetrical melasma patches across cheekbones and nose bridge" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">01</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">Mixed Depth</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Melasma Patches</h3>
-              <a href="#booking" data-prefill="Pigmentation & Melasma"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Evaluate Melasma</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">01</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">Mixed Depth</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Melasma Patches</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Evaluate Melasma</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
 
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+          <!-- Card 02 -->
+          <article class="type-card-wrap" data-type-cat="spots">
+            <a href="#booking" data-prefill="Chemical Peels"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/post-acne-marks.jpg" alt="Healed post-acne dark hyperpigmentation marks on cheek" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">02</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">Epidermal</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Post-Acne Dark Marks</h3>
-              <a href="#booking" data-prefill="Chemical Peels"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Fade Dark Marks</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">02</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">Epidermal</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Post-Acne Dark Marks</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Fade Dark Marks</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
 
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+          <!-- Card 03 -->
+          <article class="type-card-wrap" data-type-cat="spots">
+            <a href="#booking" data-prefill="Laser Toning"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/sun-spots-tanning.jpg" alt="Sun spots and solar UV pigmentation along cheekbone and nose" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">03</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">UV / Solar</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Sun Spots &amp; Tanning</h3>
-              <a href="#booking" data-prefill="Laser Toning"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Restore Radiance</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">03</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">UV / Solar</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Sun Spots &amp; Tanning</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Restore Radiance</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
 
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+          <!-- Card 04 -->
+          <article class="type-card-wrap" data-type-cat="eye-body">
+            <a href="#booking" data-prefill="Under-Eye Darkness"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/under-eye-darkness.jpg" alt="Periorbital under-eye dark circles on Indian skin" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">04</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">Periorbital</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Under-Eye Darkness</h3>
-              <a href="#booking" data-prefill="Under-Eye Darkness"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Eye Care Consult</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">04</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">Periorbital</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Under-Eye Darkness</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Eye Care Consult</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
 
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+          <!-- Card 05 -->
+          <article class="type-card-wrap" data-type-cat="face">
+            <a href="#booking" data-prefill="Pigmentation & Melasma"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/uneven-tone-dullness.jpg" alt="Uneven perioral skin tone around mouth and chin" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">05</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">Surface Tone</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Uneven Tone &amp; Dullness</h3>
-              <a href="#booking" data-prefill="Pigmentation & Melasma"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Balance Tone</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">05</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">Surface Tone</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Uneven Tone &amp; Dullness</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Balance Tone</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
 
-          <article class="royal-card-elev group bg-gradient-to-b from-sand/70 to-ivory rounded-2xl overflow-hidden border border-gold/30 border-l-2 border-l-gold/70 flex flex-col justify-between">
-            <div class="relative aspect-[16/10] w-full overflow-hidden bg-sand border-b border-gold/25">
+          <!-- Card 06 -->
+          <article class="type-card-wrap" data-type-cat="eye-body">
+            <a href="#booking" data-prefill="Pigmentation & Melasma"
+              class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
               <img src="assets/pigmentation/neck-body-darkness.jpg" alt="Darkened pigmentation along neck folds and collarbone" loading="lazy"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-              <span class="absolute top-3 left-3 w-7 h-7 rounded-full bg-espresso-deep/90 text-gold-light border border-gold/60 font-serif text-xs flex items-center justify-center shadow-sm">06</span>
-              <span class="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-gold/35 shadow-sm">Friction / Body</span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">Neck &amp; Body Darkness</h3>
-              <a href="#booking" data-prefill="Pigmentation & Melasma"
-                class="prefill-trigger inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cocoa hover:text-espresso mt-3 pt-2.5 border-t border-espresso/10 transition-colors">
-                <span>Discuss Options</span><span aria-hidden="true">→</span>
-              </a>
-            </div>
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+              <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/95 via-espresso-deep/35 to-espresso-deep/10 z-[1]" aria-hidden="true"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-[3]">
+                <span class="w-8 h-8 rounded-full bg-espresso-deep/85 backdrop-blur-md text-gold-light border border-gold/55 font-serif text-xs flex items-center justify-center shadow-md">06</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-espresso bg-ivory/90 backdrop-blur-md px-3 py-1 rounded-full border border-gold/40 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5">Friction / Body</span>
+              </div>
+
+              <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-3 z-[3]">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-xl sm:text-2xl font-medium text-ivory group-hover:text-gold-light transition-colors leading-tight">Neck &amp; Body Darkness</h3>
+                  <div class="h-[1px] w-8 group-hover:w-20 bg-gradient-to-r from-gold-light to-transparent my-2 transition-all duration-500"></div>
+                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-light/90 group-hover:text-ivory transition-colors">Discuss Options</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-espresso-deep shadow-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+            </a>
           </article>
         </div>
       </div>
@@ -1689,6 +1887,59 @@
         });
       });
 
+      // Types Gallery Category Filter & Desktop 3D Glare
+      const typeFilterBtns = document.querySelectorAll('.type-filter-btn');
+      const typeCards = document.querySelectorAll('#types-grid .type-card-wrap');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      typeFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-type-filter');
+          typeFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-espresso-deep', active);
+            b.classList.toggle('text-gold-light', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-espresso-soft', !active);
+          });
+
+          let visIdx = 0;
+          typeCards.forEach((wrap) => {
+            const show = filter === 'all' || wrap.getAttribute('data-type-cat') === filter;
+            wrap.classList.toggle('hidden', !show);
+            wrap.classList.remove('type-card-enter');
+            if (show) {
+              wrap.classList.add('is-visible');
+              if (!prefersReducedMotion) {
+                wrap.style.animationDelay = `${visIdx * 55}ms`;
+                void wrap.offsetWidth;
+                wrap.classList.add('type-card-enter');
+              }
+              visIdx++;
+            }
+          });
+        });
+      });
+
+      if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.type-portal-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+            card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+            const rx = ((0.5 - py) * 6).toFixed(2);
+            const ry = ((px - 0.5) * 6).toFixed(2);
+            card.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.01,1.01,1.01)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
       // Concern Chips & Appointment Enquiry
       const chipBtns = document.querySelectorAll('.concern-chip');
       const hiddenConcern = document.getElementById('selected-concern');
@@ -1782,8 +2033,7 @@
       });
 
       // Scroll-Reveal Animations
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReduced && 'IntersectionObserver' in window) {
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const revealSelectors = [
           '#why-doctor article',
           '#types article',
