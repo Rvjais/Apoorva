@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 
 <head>
   <meta charset="UTF-8" />
@@ -649,7 +649,7 @@
 
   <header id="site-header"
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-espresso-deep/65 via-espresso-deep/30 to-transparent text-ivory">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-4">
       <div class="justify-self-start flex items-center gap-4 xl:gap-6 min-w-0">
         <a href="contact.html#booking" id="header-cta"
           class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 xl:px-5 py-1.5 sm:py-2 xl:py-2.5 rounded-full text-[10px] sm:text-[11px] xl:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] btn-royal-gold transition-all whitespace-nowrap shrink-0">
@@ -711,7 +711,6 @@
           class="hidden lg:flex items-center gap-4 xl:gap-5 text-[12px] xl:text-[13px] tracking-[0.08em] uppercase font-semibold whitespace-nowrap">
           <a href="dr-apurva-aditi.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Dr. Apurva</a>
           <a href="teleconsultation.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Online</a>
-          <a href="faqs.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">FAQs</a>
           <a href="contact.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Contact</a>
         </nav>
 
@@ -840,12 +839,13 @@
     </div>
   </header>
 
-  <main>
-    <section class="relative bg-espresso-deep text-ivory pt-32 sm:pt-40 pb-28 sm:pb-36 overflow-hidden">
-      <div class="max-w-[820px] mx-auto px-4 sm:px-8 text-center space-y-6">
+  <main class="overflow-x-hidden">
+    <section class="relative bg-gradient-to-b from-[#4D3529] via-[#442F24] to-espresso-deep text-ivory pt-32 sm:pt-40 pb-28 sm:pb-36 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(203,164,103,0.18),transparent_62%)] pointer-events-none" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-[820px] mx-auto px-4 sm:px-8 text-center space-y-6">
         <p class="text-xs font-bold uppercase tracking-[0.26em] text-gold-light">Page Not Found · Error 404</p>
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-ivory">
-          Let Us Guide You <span class="font-editorial-italic text-gold-light">Back to Care</span>
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-ivory">
+          Let Us Guide You <span class="font-editorial-italic text-gold-foil">Back to Care</span>
         </h1>
         <p class="text-base sm:text-lg text-ivory/80 leading-relaxed max-w-xl mx-auto">
           The page you requested has moved or does not exist. Continue seamlessly to Dr. Apurva&rsquo;s homepage, all 19 dermatology protocols, or direct booking.

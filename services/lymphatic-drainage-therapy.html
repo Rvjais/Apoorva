@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 
 <head>
   <meta charset="UTF-8" />
@@ -555,7 +555,7 @@
 
   <header id="site-header"
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-espresso-deep/65 via-espresso-deep/30 to-transparent text-ivory">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-4">
       <!-- Left: Book Pill + Primary Links -->
       <div class="justify-self-start flex items-center gap-4 xl:gap-6 min-w-0">
         <a href="#booking" id="header-cta"
@@ -748,7 +748,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="overflow-x-hidden">
     <!-- ===================================================================== -->
     <!-- 2. EDITORIAL SERVICE HERO                                             -->
     <!-- ===================================================================== -->
@@ -769,7 +769,7 @@
         </nav>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6">
+          <div class="lg:col-span-6 min-w-0 space-y-6">
             <h1 class="font-serif text-[36px] sm:text-5xl lg:text-[62px] font-medium text-ivory leading-[1.06] tracking-[-0.01em]">
               Lymphatic<br />
               <span class="font-editorial-italic text-gold-foil">Drainage Therapy</span>
@@ -1012,7 +1012,7 @@
           <article class="type-card-wrap" data-type-cat="sculpt">
             <a href="#booking" data-prefill="Under-Eye Drain"
               class="type-portal-card prefill-trigger group aspect-[4/3] rounded-[22px] border border-gold/45">
-              <img src="../assets/pigmentation/under-eye-darkness.jpg" alt="Easing periorbital fluid fullness along delicate lower eye lids" loading="lazy"
+              <img src="../assets/services/wrinkle-lines-closeup.jpg" alt="Rested upper-cheek and periorbital eye area free of morning fluid puffiness" loading="lazy"
                 class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
               <span class="type-glare absolute inset-0 pointer-events-none z-[2]" aria-hidden="true"></span>
               <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/85 via-espresso-deep/25 to-transparent z-[1]" aria-hidden="true"></div>
@@ -1580,6 +1580,10 @@
           <p class="text-sm text-ivory/80 leading-relaxed max-w-sm">
             Clinical dermatology, hair &amp; scalp care, and aesthetic medicine led by Dr. Apurva Aditi, M.D., in Green Park, New Delhi.
           </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-bold uppercase tracking-[0.12em]">
+            <a href="https://www.instagram.com/skinic_md/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-ivory/25 bg-espresso/60 text-ivory hover:border-gold hover:text-gold-light transition-colors">Instagram</a>
+            <a href="https://www.linkedin.com/in/dr-apurva-aditi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-ivory/25 bg-espresso/60 text-ivory hover:border-gold hover:text-gold-light transition-colors">LinkedIn</a>
+          </div>
         </div>
 
         <div class="lg:col-span-2">

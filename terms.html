@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 
 <head>
   <meta charset="UTF-8" />
@@ -649,7 +649,7 @@
 
   <header id="site-header"
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-espresso-deep/65 via-espresso-deep/30 to-transparent text-ivory">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-14 h-16 sm:h-20 flex items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 sm:gap-4">
       <div class="justify-self-start flex items-center gap-4 xl:gap-6 min-w-0">
         <a href="contact.html#booking" id="header-cta"
           class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 xl:px-5 py-1.5 sm:py-2 xl:py-2.5 rounded-full text-[10px] sm:text-[11px] xl:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] btn-royal-gold transition-all whitespace-nowrap shrink-0">
@@ -711,7 +711,6 @@
           class="hidden lg:flex items-center gap-4 xl:gap-5 text-[12px] xl:text-[13px] tracking-[0.08em] uppercase font-semibold whitespace-nowrap">
           <a href="dr-apurva-aditi.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Dr. Apurva</a>
           <a href="teleconsultation.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Online</a>
-          <a href="faqs.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">FAQs</a>
           <a href="contact.html" class="inline-flex items-center py-1.5 hover:text-gold transition-colors whitespace-nowrap shrink-0">Contact</a>
         </nav>
 
@@ -840,19 +839,20 @@
     </div>
   </header>
 
-  <main>
-    <section class="relative bg-espresso-deep text-ivory pt-28 sm:pt-32 lg:pt-36 pb-24 sm:pb-28 overflow-hidden">
-      <div class="max-w-[960px] mx-auto px-4 sm:px-8 lg:px-14 space-y-5">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-light/85">
-          <a href="index.html" class="hover:text-ivory transition-colors">Home</a>
-          <span aria-hidden="true">/</span>
-          <span class="text-ivory">Terms of Use</span>
+  <main class="overflow-x-hidden">
+    <section class="relative bg-gradient-to-b from-[#4D3529] via-[#442F24] to-espresso-deep text-ivory pt-28 sm:pt-32 lg:pt-36 pb-24 sm:pb-28 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(203,164,103,0.18),transparent_62%)] pointer-events-none" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-[960px] mx-auto px-4 sm:px-8 lg:px-14 space-y-5">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ivory/65">
+          <a href="index.html" class="hover:text-gold-light transition-colors">Home</a>
+          <span aria-hidden="true" class="text-gold/70">/</span>
+          <span class="text-gold-light">Terms of Use</span>
         </nav>
         <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Effective 2026 · New Delhi, India</p>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.06] text-ivory">
-          Website &amp; <span class="font-editorial-italic text-gold-light">Scheduling Terms</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.06] text-ivory">
+          Website &amp; <span class="font-editorial-italic text-gold-foil">Scheduling Terms</span>
         </h1>
-        <p class="text-base sm:text-lg text-ivory/80 leading-relaxed max-w-2xl">Guidelines governing your use of the Skinic by Dr. Apurva website and appointment enquiry requests.</p>
+        <p class="text-[15px] sm:text-base text-ivory/85 leading-[1.75] max-w-2xl">Guidelines governing your use of the Skinic by Dr. Apurva website and appointment enquiry requests.</p>
       </div>
       <div class="section-curve pointer-events-none absolute -bottom-px inset-x-0 z-20 overflow-hidden leading-none text-ivory" aria-hidden="true">
         <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none" class="block w-full h-9 sm:h-12 lg:h-16">
