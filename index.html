@@ -642,6 +642,8 @@
       },
     };
   </script>
+  <!-- Palette preview widget (client review only) -->
+  <script src="assets/palette-switcher.js"></script>
 </head>
 
 <body id="home"
@@ -923,10 +925,14 @@
             <span>Services</span><span class="text-base text-gold">▾</span>
           </summary>
           <div class="mt-2.5 space-y-1.5 text-sm text-ivory/85 bg-espresso/60 rounded-2xl p-3.5">
-            <a href="services.html" class="mobile-nav-link block py-1 font-semibold text-gold-light hover:text-ivory">All 19 Services Catalog</a>
-            <a href="teleconsultation.html" class="mobile-nav-link block py-1 hover:text-gold">Online Teleconsultation</a>
+            <a href="services.html"
+              class="mobile-nav-link block py-1 font-semibold text-gold-light hover:text-ivory">All 19 Services
+              Catalog</a>
+            <a href="teleconsultation.html" class="mobile-nav-link block py-1 hover:text-gold">Online
+              Teleconsultation</a>
             <a href="technologies.html" class="mobile-nav-link block py-1 hover:text-gold">Clinical Technologies</a>
-            <a href="bridal-dermatology.html" class="mobile-nav-link block py-1 hover:text-gold">Bridal &amp; Event Prep</a>
+            <a href="bridal-dermatology.html" class="mobile-nav-link block py-1 hover:text-gold">Bridal &amp; Event
+              Prep</a>
           </div>
         </details>
         <a href="about.html"
@@ -1026,28 +1032,32 @@
         </div>
       </div>
 
-      <!-- Minimal Carousel Indicators -->
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
-        <button type="button" data-goto="0" aria-label="Slide 1"
-          class="hero-dot h-2 w-9 rounded-full bg-gold transition-all duration-300"></button>
-        <button type="button" data-goto="1" aria-label="Slide 2"
-          class="hero-dot h-2 w-5 rounded-full bg-ivory/40 hover:bg-ivory/75 transition-all duration-300"></button>
-        <button type="button" data-goto="2" aria-label="Slide 3"
-          class="hero-dot h-2 w-5 rounded-full bg-ivory/40 hover:bg-ivory/75 transition-all duration-300"></button>
-      </div>
+        <!-- Unified Hero Carousel Controls (collision-free from side concierge rail) -->
+        <div
+          class="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-3 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-gold/35 bg-espresso-deep/60 backdrop-blur-md shadow-[0_12px_30px_-12px_rgba(15,10,7,0.6)]">
+          <button id="hero-prev" type="button" aria-label="Previous slide"
+            class="w-8 h-8 rounded-full border border-gold/30 bg-espresso/60 hover:bg-gold hover:text-espresso-deep hover:border-gold text-gold-light flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
 
-      <button id="hero-prev" type="button" aria-label="Previous slide"
-        class="hidden lg:flex absolute left-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/35 bg-espresso-deep/55 backdrop-blur-sm hover:bg-espresso-deep/85 hover:border-gold text-gold-light items-center justify-center transition-all">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-        </svg>
-      </button>
-      <button id="hero-next" type="button" aria-label="Next slide"
-        class="hidden lg:flex absolute right-7 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-gold/35 bg-espresso-deep/55 backdrop-blur-sm hover:bg-espresso-deep/85 hover:border-gold text-gold-light items-center justify-center transition-all">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
-      </button>
+          <div class="flex items-center gap-2 px-1">
+            <button type="button" data-goto="0" aria-label="Slide 1"
+              class="hero-dot h-2 w-9 rounded-full bg-gold transition-all duration-300"></button>
+            <button type="button" data-goto="1" aria-label="Slide 2"
+              class="hero-dot h-2 w-5 rounded-full bg-ivory/40 hover:bg-ivory/75 transition-all duration-300"></button>
+            <button type="button" data-goto="2" aria-label="Slide 3"
+              class="hero-dot h-2 w-5 rounded-full bg-ivory/40 hover:bg-ivory/75 transition-all duration-300"></button>
+          </div>
+
+          <button id="hero-next" type="button" aria-label="Next slide"
+            class="w-8 h-8 rounded-full border border-gold/30 bg-espresso/60 hover:bg-gold hover:text-espresso-deep hover:border-gold text-gold-light flex items-center justify-center transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1651,7 +1661,8 @@
                   class="condition-card group block text-center">
                   <div
                     class="condition-media lg:aspect-[3/4.2] w-full overflow-hidden rounded-sm bg-espresso/5 border border-espresso/10 group-hover:border-gold/70 shadow-[0_14px_34px_-22px_rgba(30,20,15,0.4)] transition-all duration-500">
-                    <img src="assets/services/acne-pores-texture.jpg" alt="Acne scars and open pores care" loading="lazy"
+                    <img src="assets/services/acne-pores-texture.jpg" alt="Acne scars and open pores care"
+                      loading="lazy"
                       class="grayscale-[20%] lg:grayscale lg:group-hover:grayscale-0 contrast-[1.06] w-full h-full object-cover group-hover:scale-[1.04] transition-all duration-700" />
                   </div>
                   <div class="pt-4 px-2">
@@ -2615,9 +2626,12 @@
           <ul class="space-y-2 text-sm">
             <li><a href="about.html" class="hover:text-gold-light transition-colors">About Skinic</a></li>
             <li><a href="dr-apurva-aditi.html" class="hover:text-gold-light transition-colors">Dr. Apurva Aditi</a></li>
-            <li><a href="teleconsultation.html" class="hover:text-gold-light transition-colors">Online Teleconsultation</a></li>
-            <li><a href="technologies.html" class="hover:text-gold-light transition-colors">Technologies &amp; Safety</a></li>
-            <li><a href="bridal-dermatology.html" class="hover:text-gold-light transition-colors">Bridal Dermatology</a></li>
+            <li><a href="teleconsultation.html" class="hover:text-gold-light transition-colors">Online
+                Teleconsultation</a></li>
+            <li><a href="technologies.html" class="hover:text-gold-light transition-colors">Technologies &amp;
+                Safety</a></li>
+            <li><a href="bridal-dermatology.html" class="hover:text-gold-light transition-colors">Bridal Dermatology</a>
+            </li>
             <li><a href="first-visit.html" class="hover:text-gold-light transition-colors">Your First Visit</a></li>
             <li><a href="faqs.html" class="hover:text-gold-light transition-colors">Patient FAQs</a></li>
           </ul>
@@ -2631,7 +2645,8 @@
                 14611</a></li>
             <li><a href="mailto:apurva.mini@gmail.com"
                 class="hover:text-gold-light transition-colors">apurva.mini@gmail.com</a></li>
-            <li><a href="contact.html" class="text-gold-light hover:text-ivory font-semibold transition-colors">Clinic &amp; Booking →</a></li>
+            <li><a href="contact.html" class="text-gold-light hover:text-ivory font-semibold transition-colors">Clinic
+                &amp; Booking →</a></li>
           </ul>
         </div>
       </div>
@@ -3530,13 +3545,7 @@
       }
     });
   </script>
-  <script>
-    window.AIChatbotConfig = {
-      chatbotId: "cb_hDlgHzCVhrgr8zL3cDWA",
-      theme: "dark"
-    };
-  </script>
-  <script src="https://app.chatbotstudio.tech/widget.js" async></script>
+
 </body>
 
 </html>
